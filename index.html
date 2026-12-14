@@ -568,6 +568,130 @@ dialog::backdrop{background:#10172077;backdrop-filter:blur(3px)}
  #quickTask .primary .ic{display:none}
  #quickTask .primary{padding-inline:8px}
  #quickTask input::placeholder{font-size:.9rem}
+}
+/* Horario de pregrado */
+nav{gap:clamp(16px,2vw,32px)}
+nav button{white-space:nowrap}
+.classHeading,.classTools,.classModes,.classDays,.classPlace,.classTime{display:flex;align-items:center}
+.classHeading{justify-content:space-between;gap:22px;flex-wrap:wrap;padding-top:33px}
+.classHeading h1{margin-top:5px;font-size:clamp(2rem,3.4vw,2.8rem)}
+.classTools{gap:18px}
+.classModes{padding:3px;background:var(--soft);border-radius:9px;border:1px solid var(--line)}
+.classModes button{font-size:.92rem;min-height:35px;padding:7px 15px;color:var(--dim);border-radius:6px}
+.classModes button[aria-pressed=true]{background:var(--panel);color:var(--main);box-shadow:0 1px 4px #1112}
+.classHint{font-size:.94rem;color:var(--dim);margin:12px 0 19px}
+.classTools .primary{min-height:43px}
+.weekGrid{display:grid;grid-template-columns:58px repeat(var(--day-count),minmax(0,1fr));grid-template-rows:45px repeat(var(--hour-count),var(--slot));--slot:80px;border-block:1px solid var(--line)}
+.calDay,.cornerLabel{font-size:.95rem;display:flex;align-items:center;border-radius:0}
+.calDay{color:var(--ink);border-left:1px solid var(--line)}
+.hourMark,.cornerLabel{grid-column:1;color:var(--dim);font-weight:400;font-size:.88rem}
+.hourMark{border-top:1px solid var(--line);padding-top:6px;font-variant-numeric:tabular-nums}
+.calendarCol{position:relative;grid-row:2/-1;border-left:1px solid var(--line);min-width:0}
+.timeSlot{height:var(--slot);border-top:1px solid var(--line)}
+.tone0{--classHue:347 53%}
+.tone1{--classHue:147 43%}
+.tone2{--classHue:211 60%}
+.tone3{--classHue:261 45%}
+.tone4{--classHue:34 78%}
+.tone5{--classHue:14 68%}
+.tone6{--classHue:178 51%}
+.classEntry{
+ --tone:hsl(var(--classHue) 33%);
+ --edge:hsl(var(--classHue) 48%);
+ --wash:hsl(var(--classHue) 94%);
+ --highlight:hsl(var(--classHue) 91%);
+ font-weight:400;letter-spacing:0;text-align:left;justify-content:start;
+ overflow-wrap:anywhere;line-height:1.26;color:var(--ink);padding:6px 10px
+}
+:root[data-theme=dark] .classEntry{
+ --tone:hsl(var(--classHue) 81%);
+ --edge:hsl(var(--classHue) 67%);
+ --wash:hsl(var(--classHue) 16%);
+ --highlight:hsl(var(--classHue) 21%)
+}
+.classEntry:hover:not(:disabled){color:var(--ink);background:var(--highlight)}
+.classEntry:focus-visible{outline-offset:0;z-index:2}
+.inGrid{position:absolute;inset-inline:3px;width:calc(100% - 6px);border-left:3px solid var(--edge);background:var(--wash);border-radius:6px;display:flex;align-items:start;justify-content:center;flex-direction:column;gap:4px;overflow:hidden}
+.inGrid:has(.classTime){justify-content:start;padding-top:12px;gap:9px}
+.classTime{font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:700;color:var(--tone);white-space:nowrap}
+.classBody{display:block;min-width:0;max-width:100%}
+.classBody strong{display:block;font-size:1rem;letter-spacing:-.014em}
+.inGrid strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.9375rem}
+.inGrid:has(.classTime) strong{-webkit-line-clamp:4;line-clamp:4}
+.classPlace{font-size:.875rem;gap:4px;margin-top:5px;color:var(--tone);font-weight:700;line-height:1.15}
+.classPlace span,.inGrid .classTeacher{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.classTeacher,.classNotes{display:block;margin-top:6px;color:var(--dim);font-size:.91rem}
+.classNotes{white-space:pre-wrap}
+.classWeekend{color:var(--dim);text-align:center;font-size:.93rem;margin:16px 0}
+.classDays{gap:6px;border-block:1px solid var(--line);padding:10px 0}
+.classDays button{flex:1;min-width:0;font-size:1rem;color:var(--dim);padding-inline:0}
+.classDays button[aria-pressed=true]{background:var(--main);color:var(--on)}
+.daySchedule{margin-top:25px}
+.daySchedule h2{font-size:1.5rem;margin-bottom:10px}
+.daySchedule p{margin-top:0}
+.inList{width:100%;padding:17px 14px;gap:21px;border-radius:0;border-bottom:1px solid var(--line)}
+.inList .classBody{flex:1;border-left:3px solid var(--edge);padding-left:15px}
+.inList .classPlace span{white-space:normal;overflow-wrap:anywhere}
+.inList>.ic{color:var(--dim)}
+.inList .classTime{width:116px;margin-left:3px;font-size:1rem}
+.narrowWeek{display:none}
+.classFields{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.roomFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}
+.roomFields input[type=time]{display:block;min-width:0;max-width:100%;appearance:none}
+.shareClass{font-size:.91rem;color:var(--dim);gap:9px}
+.classRemove{justify-self:start;padding:6px 0}
+dialog:has(.classFields){padding-bottom:0}
+dialog:has(.classFields) .bottom{background:var(--paper);position:sticky;bottom:0;margin-top:9px;border-top:1px solid var(--line);padding:13px 0 18px}
+dialog:has(.classFields) #err{padding-bottom:16px}
+@media(min-width:921px) and (max-width:1120px){
+ .weekGrid{--slot:89px}
+ .inGrid{padding-inline:6px}
+ .inGrid strong{font-size:.88rem;-webkit-line-clamp:3;line-clamp:3}
+ .inGrid .classPlace{font-size:.83rem}
+}
+@media(min-width:821px) and (max-width:1090px){
+ nav{gap:clamp(10px,1.8vw,20px)}
+ nav .ic{display:none}
+ .tools button[data-a=backups] span{display:none}
+ .bar{gap:8px}
+}
+@media(max-width:920px){
+ .weekGrid{display:none}
+ .narrowWeek{display:block}
+ .classHeading{padding-top:25px}
+ .classWeekend{text-align:left}
+}
+@media(max-width:820px){
+ nav{gap:0}
+ .classHint{font-size:.9rem}
+}
+@media(max-width:640px){
+ .classHeading{gap:16px}
+ .classTools{width:100%;justify-content:space-between;gap:7px}
+ .classTools .primary{padding-inline:12px;font-size:.91rem}
+ .classModes button{padding-inline:12px}
+ .classDays{gap:3px}
+ .classDays button{font-size:.9rem}
+ .classHint{margin:14px 0 17px}
+ .inList{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:13px 10px 13px 15px;margin:11px 0;background:var(--wash);border:0;border-left:3px solid var(--edge);border-radius:6px}
+ .inList .classTime{margin:0;width:auto;font-size:.91rem}
+ .inList .classBody{grid-column:1/-1;padding:0;border:0}
+ .inList>.ic{grid-area:1/2;color:var(--tone)}
+ .inList .classPlace{margin-top:9px;font-size:.94rem}
+ .daySchedule{margin-top:20px}
+ .daySchedule h2{font-size:1.35rem}
+ .classFields{gap:11px}
+}
+@media(max-width:480px){
+ .oralLabel{display:none}
+ nav button{font-size:clamp(.76rem,3.4vw,.87rem);padding:0;letter-spacing:-.025em}
+ nav button[data-a=field],nav button[data-a=home]{flex:1.17}
+ nav button[data-a=grades]{flex:.84}
+}
+@media(max-width:365px){
+ .classModes button{font-size:.84rem;padding-inline:8px}
+ .classTools .primary{font-size:.84rem;gap:4px;padding-inline:8px}
+ .classDays button{font-size:.84rem}
 }</style>
 <script>try{let t=localStorage.getItem('margen.tema');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch{}</script>
 </head>
@@ -704,7 +828,7 @@ function fresh(){
  p.checks=['Elegir un puesto y acordar la visita.','Confirmar el permiso para tomar y usar las fotos.','Hacer las dos series y anotar la hora de cada foto.','Comparar los tres pares con la persona retratada.'].map(t=>item(t));
  p.questions=['¿Qué haces antes de que llegue el primer cliente?','¿Qué parte del día casi nadie alcanza a ver?','Si solo pudieras escoger una imagen de tu trabajo, ¿cuál sería?'].map(t=>item(t));
  p.shots=['Plano general del puesto y la cuadra.','Plano medio de un gesto que se repite.','Detalle de un objeto al abrir y al cerrar.'].map(t=>item(t));
- return {tasks:[],format:'margen-1',rev:uid(),current:p.id,projects:[p],prep:prep.map(t=>item(t)),courses:[],course:''};
+ return {schedule:initialSchedule(),tasks:[],format:'margen-1',rev:uid(),current:p.id,projects:[p],prep:prep.map(t=>item(t)),courses:[],course:''};
 }
 const blankRow=()=>({label:'',pct:'',grade:''});
 const newCourse=(name,sample=false)=>({id:uid(),name,goal:sample?'4,0':'3,0',rows:sample?[{label:'Primer corte',pct:'60',grade:'3,5'},{label:'Entrega final',pct:'40',grade:''}]:[blankRow(),blankRow(),blankRow()]});
@@ -734,7 +858,7 @@ const trimBy=(n,time,limit)=>time<=limit?0:Math.ceil(n*(time-limit)/time-1e-9);
 const canon=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function clock(sec){sec=Math.max(0,Math.floor(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function validDate(s){let d=new Date(s+'T00:00:00Z');return /^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(+d)&&d.toISOString().slice(0,10)===s}
-function parseCopy(raw){
+function parseCopy(raw, fallbackSchedule){
  let fail=()=>{throw Error('Copia incompatible o incompleta. Usa un archivo JSON creado en Margen.')};
  if(typeof raw!=='string'||raw.length>28000000)fail();
  let d;try{d=JSON.parse(raw)}catch{fail()}
@@ -748,7 +872,59 @@ function parseCopy(raw){
  if(d.tasks===undefined)d.tasks=[];
  if(!list(d.tasks,t=>id(t.id)&&all(t,'title step due')&&t.title.trim()&&typeof t.done==='boolean'&&Number.isSafeInteger(t.when)&&t.when>=0&&t.when<=253402300799999&&(!t.due||validDate(t.due))))fail();
  if(new Set(d.tasks.map(t=>t.id)).size!==d.tasks.length)fail();
+ if(d.schedule===undefined)d.schedule=fallbackSchedule?fallbackSchedule.map(row=>({...row})):initialSchedule();
+ if(!list(d.schedule,validClass)||new Set(d.schedule.map(c=>c.id)).size!==d.schedule.length)fail();
  return d;
+}
+
+
+const weekNames = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const classTones = ['Vino','Verde','Azul','Violeta','Ámbar','Coral','Turquesa'];
+function initialSchedule(){
+ const core = 'Núcleo IX: Convergencias de Comunicación';
+ const friday = 'Integración Convergencias de…';
+ const slots = [
+  [0,7,8, 'Taller IV: Géneros y Formatos',0],
+  [0,10,12,'',1],
+  [0,12,13,'Estadística',2],
+  [1,8,10,core,3],
+  [1,10,12,core,3],
+  [1,14,15,'Investigación en Comunicación I',4],
+  [2,10,12,core,3],
+  [2,12,13,'Estadística',2],
+  [3,9,12,'Taller V: Producción de Contenidos Audiovisuales',5],
+  [4,12,13,friday,6],
+  [4,13,14,friday,6],
+  [4,14,15,friday,6],
+  [4,15,16,'Integración Convergencias…',6]
+ ];
+ return slots.map(([weekday,from,to,title,tone])=>({
+  id:`s27-${weekday}-${from}`,weekday,from:from*60,to:to*60,title,tone,
+  room:'',building:'',teacher:'',notes:''
+ }));
+}
+function validClass(record){
+ const inside=(value,limit)=>Number.isInteger(value)&&value>=0&&value<limit;
+ return record && typeof record==='object' && /^[a-z0-9_-]{1,80}$/.test(record.id) &&
+  typeof record.id==='string' && inside(record.weekday,7) && inside(record.tone,classTones.length) &&
+  inside(record.from,1440) && inside(record.to,1440) && record.from<record.to &&
+  ['title','room','building','teacher','notes'].every(field=>typeof record[field]==='string');
+}
+function mergeSchedule(current, incoming){
+ const defaults=initialSchedule();
+ const rows=current.map(c=>({...c}));
+ for(const copy of incoming){
+  const local=rows.find(c=>c.id===copy.id);
+  if(!local){
+   rows.push({...copy});
+   continue;
+  }
+  const original=defaults.find(c=>c.id===copy.id);
+  for(const key of ['weekday','from','to','title','tone','building','room','teacher','notes']){
+   if(local[key]==='' || (original && local[key]===original[key]))local[key]=copy[key];
+  }
+ }
+ return rows;
 }
 const $=id=>document.getElementById(id);
 const KEY='margen.cuaderno.v1';
@@ -819,13 +995,15 @@ function ask(title,msg,ok,cb){openBox(title,`<p>${E(msg)}</p>`,ok,()=>{closeBox(
 const field=(label,name,val='',extra='',hint='')=>`<label class="field">${E(label)}<input name="${name}" value="${E(val)}" ${extra} placeholder="${E(hint)}"></label>`;
 const area=(label,name,val='',rows=3,hint='',extra='')=>`<label class="field">${E(label)}<textarea rows="${rows}" name="${name}" placeholder="${E(hint)}" ${extra}>${E(val)}</textarea></label>`;
 function nav(){
- const pages=[['home','Cuaderno','BookOpen'],['field','Reportería','Camera'],['oral','Ensayo oral','Mic'],['grades','Notas','Calculator']];
- $('nav').innerHTML=pages.map(([id,txt,ic])=>btn(id,txt,ic,((route==='edit'?'home':route)===id?'selected':''),(route==='edit'?'home':route)===id?'aria-current="page"':'')).join('');
+ const pages=[['home','Cuaderno','BookOpen'],['schedule','Horario','CalendarDays'],['field','Reportería','Camera'],['oral','Ensayo<span class="oralLabel"> oral</span>','Mic'],['grades','Notas','Calculator']];
+ $('nav').innerHTML=pages.map(([id,txt,ic])=>btn(id,'<span>'+txt+'</span>',ic,((route==='edit'?'home':route)===id?'selected':''),(route==='edit'?'home':route)===id?'aria-current="page"':'')).join('');
 }
 function render(up=false){
  nav();paintTools();let p=active();
  if(!p&&route==='edit')route='home';
- $('main').innerHTML=route==='home'?homePage():route==='edit'?editor(p):route==='grades'?gradePage():!p?`<section class="empty"><h1>Tu primer trabajo</h1><p>Las entrevistas y el ensayo oral se guardan con el trabajo que elijas.</p>${btn('new','Crear trabajo','Plus','primary')}</section>`:route==='field'?report(p):oral(p);
+ const pages={home:homePage,schedule:schedulePage,grades:gradePage,edit:()=>editor(p),field:()=>report(p),oral:()=>oral(p)};
+ const needsWork=!p&&(route==='field'||route==='oral');
+ $('main').innerHTML=needsWork?`<section class="empty"><h1>Tu primer trabajo</h1><p>Las entrevistas y el ensayo oral se guardan con el trabajo que elijas.</p>${btn('new','Crear trabajo','Plus','primary')}</section>`:pages[route]();
  if(route==='grades'&&course())recalc();if(route==='edit'&&tab==='plan')guidedStats();
  if(route==='oral'&&p)readStats();
  if(route==='edit'&&tab==='draft')draftStats();
@@ -845,6 +1023,7 @@ function helper(){
  openBox('Guía de Margen',`<div class="help"><p>Juan, empieza por la parte que tienes más clara. Siempre puedes volver a las demás.</p>
  <h3>${i('Bell')} Mis tareas</h3><p>Escribe solo el título para tener un aviso mañana a las 9 a. m. La campana reúne tus tareas. Al abrir una, puedes dividir el primer paso, posponerla o añadir el aviso a tu calendario.</p>
  <h3>${i('BookOpen')} Cuaderno</h3><p>Pega la consigna, elige una plantilla y responde la guía. Pasa lo escrito al borrador, incorpora citas y descarga un documento de Word editable.</p>
+ <h3>${i('CalendarDays')} Horario</h3><p>Consulta la semana o elige un día. Toca una clase para indicar el salón, el edificio y el docente. Los cambios quedan en tu cuaderno y en sus copias.</p>
  <h3>${i('Camera')} Reportería</h3><p>Elige un trabajo, prepara las preguntas y las fotos. Anota quién habló y en qué minuto. Antes de grabar o publicar, acuerda con la persona cómo usarás su material.</p>
  <h3>${i('Mic')} Ensayo oral</h3><p>Trae el borrador, marca el tiempo y lee en voz alta. Pulsa Terminé justo al acabar para medir tu ritmo. El ensayo usa un cronómetro y no graba audio.</p>
  <h3>${i('Calculator')} Notas</h3><p>Simula cada materia en escala de 0 a 5. Una nota vacía queda pendiente y un cero sí cuenta. Los porcentajes corresponden al curso entero.</p>
@@ -861,14 +1040,15 @@ function initCore(){
   const f=e.target.files?.[0];if(!f)return;
   try{
    if(f.size>32000000)throw Error('La copia supera los 32 MB.');
-   let next=parseCopy(await f.text());
+   let next=parseCopy(await f.text(),db.schedule);
    openBox('Abrir copia',`<p>Encontré ${next.projects.length} trabajos, ${next.tasks.length} tareas y ${next.courses.length} materias. Puedes añadir el contenido o recuperar todo el cuaderno de esa fecha.</p><div class="stack">${btn('merge','Añadir sin borrar lo actual','Plus','primary')}${btn('replace','Reemplazar el cuaderno','RefreshCw','secondary')}</div>`);
    actions.merge=()=>{
     for(const obj of [...next.projects,...next.courses,...next.tasks])obj.id=uid();
+    db.schedule=mergeSchedule(db.schedule,next.schedule);
     (db.tasks??=[]).unshift(...next.tasks);db.projects.unshift(...next.projects);db.courses.unshift(...next.courses);db.current=db.projects[0]?.id||'';db.course=db.courses[0]?.id||'';
-    closeBox();save();go('home');notice('Se añadieron los trabajos y las materias. Se conservó tu lista de regreso.')
+    closeBox();save();go('home');notice('Contenido añadido al cuaderno.')
    };
-   actions.replace=()=>ask('Reemplazar el cuaderno','Esta copia sustituirá los trabajos, la lista de regreso y las notas actuales. Se descargará primero una copia de lo que tienes ahora.','Reemplazar',()=>{
+   actions.replace=()=>ask('Reemplazar el cuaderno','Esta copia sustituirá el horario, las tareas, los trabajos y las notas actuales. Se descargará primero una copia de lo que tienes ahora.','Reemplazar',()=>{
     actions.download();db=next;save();go('home');notice('Copia abierta')
    });
   }catch(err){openBox('No se abrió la copia',`<p>${E(err.message)}</p>`,'Volver',backups)}
@@ -903,7 +1083,7 @@ function initCore(){
  });
  window.addEventListener('beforeunload',e=>{if(problem){e.preventDefault();e.returnValue=''}});
 }
-function launch(){load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();if(!problem&&!base)save();render()}
+function launch(){load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();initSchedule();if(!problem&&!base)save();render()}
 const listNames={prep:['Antes del primer día','Otra cosa que quieras preparar'],questions:['Preguntas','Escribe una pregunta'],shots:['Lista de tomas','Añade una toma o escena'],checks:['Requisitos de entrega','Añade un requisito de la rúbrica']};
 function getList(k){return k==='prep'?db.prep:active()[k]}
 function countList(k){const list=getList(k);return `${list.filter(x=>x.done).length} de ${list.length}`}
@@ -1254,7 +1434,7 @@ async function encryptedCopy(key, raw) {
 async function readCopy(key, record) {
  if (record?.v !== 1 || typeof record.data !== 'string' || record.data.length > 39000000) throw Error('La copia remota tiene un formato incompatible.');
  const bytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBytes(record.iv)},key,decodeBytes(record.data));
- return parseCopy(new TextDecoder().decode(bytes));
+ return parseCopy(new TextDecoder().decode(bytes),db.schedule);
 }
 async function cloudRequest(url, options = {}) {
  const controller = new AbortController();
@@ -1314,7 +1494,7 @@ async function uploadCloud() {
 }
 function cloudBox() {
  const linked=!!cloudSettings;
- openBox('Copia en la nube',`<p id="cloudStatus" role="status">${E(cloudStatus||'Activa una copia automática de tus trabajos, entrevistas y notas.')}</p>
+ openBox('Copia en la nube',`<p id="cloudStatus" role="status">${E(cloudStatus||'Activa una copia automática de tu horario, trabajos, entrevistas y notas.')}</p>
  <div class="stack">${linked?btn('cloudRetry','Guardar ahora','Cloud','primary')+btn('cloudRead','Recuperar la versión guardada','Download','secondary')+btn('cloudKey','Ver mi clave','BookOpen','secondary'):btn('cloudNew','Activar copia automática','Cloud','primary')+btn('cloudOpen','Ya tengo una clave','Download','secondary')}
  ${linked&&cloudConflict?btn('cloudNew','Guardar lo local con una nueva clave','Plus','secondary'):''}</div>
  <p class="small">Guarda tu clave fuera de este dispositivo. Quien la tenga podrá abrir el cuaderno. Puedes seguir trabajando sin conexión.</p>`);
@@ -1598,6 +1778,181 @@ function exportReminder(t){
  const folded=lines.map(line=>{let result='',count=0;for(const ch of line){const size=encoder.encode(ch).length;if(count+size>75){result+='\r\n ';count=1}result+=ch;count+=size}return result});
  download(new Blob([folded.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),fileName(t.title)+'.ics');
  notice('Abre el archivo en tu calendario para añadir el aviso.');
+}
+let scheduleView = '';
+let scheduleDay = 0;
+function classTime(minutes){
+ const hours=String(Math.floor(minutes/60)).padStart(2,'0');
+ return hours+':'+String(minutes%60).padStart(2,'0');
+}
+function classMinutes(value){
+ if(!/^\d\d:\d\d$/.test(value))return NaN;
+ const [hour,minute]=value.split(':').map(Number);
+ return hour*60+minute;
+}
+function classRange(c){
+ return classTime(c.from)+' – '+classTime(c.to);
+}
+function scheduleToday(){
+ const now = new Date();
+ return day(now)<'2027-01-18' ? 0 : (now.getDay()+6)%7;
+}
+function classesOn(weekday){
+ return db.schedule.filter(c=>c.weekday===weekday).sort((a,b)=>a.from-b.from||a.to-b.to);
+}
+function roomName(c){
+ return [c.building,c.room].filter(Boolean).join(' · ')||'Añadir salón';
+}
+function classCard(c,grid=false,style=''){
+ const title=c.title||'Clase por confirmar';
+ const place=roomName(c);
+ const info=[weekNames[c.weekday],classRange(c),title,place,c.teacher,c.notes].filter(Boolean).join(' · ');
+ const detailed=!grid||c.to-c.from>=100;
+ return `<button class="classEntry tone${c.tone} ${grid?'inGrid':'inList'}" type="button"
+   data-a="editClass" data-id="${c.id}" aria-label="${E(info)}" title="${E(info)}" ${style}>
+   ${detailed?`<span class="classTime">${classRange(c)}</span>`:''}
+   <span class="classBody">
+    <strong>${E(title)}</strong>
+    <span class="classPlace">${i('MapPin',15)}<span>${E(place)}</span></span>
+    ${detailed&&c.teacher?`<span class="classTeacher">${E(c.teacher)}</span>`:''}
+    ${!grid&&c.notes?`<span class="classNotes">${E(c.notes)}</span>`:''}
+   </span>
+   ${grid?'':i('Pencil',17)}
+ </button>`;
+}
+function daySchedule(weekday){
+ const classes=classesOn(weekday);
+ return `<div class="daySchedule">
+  <h2>${weekNames[weekday]}</h2>
+  ${classes.length?classes.map(c=>classCard(c)).join(''):'<p class="dim">Día libre</p>'}
+ </div>`;
+}
+function dayChooser(){
+ const buttons=weekNames.map((name,index)=>btn('chooseDay',name.slice(0,3),'','',
+   `data-day="${index}" aria-pressed="${index===scheduleDay}"`,name));
+ return `<div class="classDays" role="group" aria-label="Día de la semana">${buttons.join('')}</div>${daySchedule(scheduleDay)}`;
+}
+function weekSchedule(){
+ const days=weekNames.map((_,index)=>classesOn(index));
+ const visible=days.map((_,index)=>index).filter(n=>n<5||days[n].length);
+ const weekend=days[5].length||days[6].length?'':'<p class="classWeekend">Sábado y domingo libres</p>';
+ const lists=visible.map(daySchedule).join('');
+ const compact=days.some(rows=>rows.some((c,n)=>c.to-c.from<60||(n>0&&c.from<rows[n-1].to)));
+ if(compact)return `<div class="classAgenda">${lists}</div>${weekend}`;
+
+ const firstHour=Math.floor(Math.min(420,...db.schedule.map(c=>c.from))/60);
+ const lastHour=Math.ceil(Math.max(960,...db.schedule.map(c=>c.to))/60);
+ const count=lastHour-firstHour;
+ const rows=Array.from({length:count},(_,i)=>`<span class="hourMark" style="grid-row:${i+2}">${classTime(60*(firstHour+i))}</span>`).join('');
+ const columns=visible.map((d,column)=>{
+  const lines=Array.from({length:count},()=>'<div class="timeSlot"></div>').join('');
+  const entries=days[d].map(c=>{
+   const top=(c.from-60*firstHour)*100/(60*count);
+   const height=(c.to-c.from)*100/(60*count);
+   return classCard(c,true,`style="top:calc(${top}% + 3px);height:calc(${height}% - 6px)"`);
+  }).join('');
+  return `<div class="calendarCol" style="grid-column:${column+2}" role="group" aria-label="${weekNames[d]}">${lines}${entries}</div>`;
+ }).join('');
+ const labels=visible.map(d=>btn('chooseDay',weekNames[d],'','calDay',`data-day="${d}"`)).join('');
+ return `<div class="weekGrid" style="--day-count:${visible.length};--hour-count:${count}">
+  <span class="cornerLabel">Hora</span>${labels}${rows}${columns}
+ </div><div class="classAgenda narrowWeek">${lists}</div>${weekend}`;
+}
+function schedulePage(){
+ const week=scheduleView==='week';
+ const incomplete=db.schedule.some(c=>!c.title||c.title.endsWith('…'));
+ return `<section class="classPage">
+   <div class="classHeading">
+    <div><div class="kicker">Pregrado · 2027-1</div><h1>Horario de clases</h1></div>
+    <div class="classTools">
+     <div class="classModes" role="group" aria-label="Vista del horario">
+      ${btn('weekView','Semana','','',`aria-pressed="${week}"`)}
+      ${btn('dayView','Día','','',`aria-pressed="${!week}"`)}
+     </div>
+     ${btn('addClass','Añadir clase','Plus','primary')}
+    </div>
+   </div>
+   <p class="classHint">Toca una clase para editar el salón, el bloque o el docente.${incomplete?' Los nombres con puntos suspensivos están por confirmar.':''}</p>
+   ${week?weekSchedule():dayChooser()}
+ </section>`;
+}
+function sameSubject(a,b){
+ if(a.id===b.id||!a.title||!b.title)return false;
+ if(a.weekday===4&&b.weekday===4&&a.title.startsWith('Integración Convergencias')&&b.title.startsWith('Integración Convergencias')&&a.title.endsWith('…')&&b.title.endsWith('…'))return true;
+ return canon(a.title)===canon(b.title);
+}
+function classEditor(existing){
+ const c=existing||{weekday:scheduleDay,title:'',room:'',building:'',teacher:'',notes:'',tone:0,from:420,to:480};
+ const options=weekNames.map((d,n)=>`<option value="${n}" ${n===c.weekday?'selected':''}>${d}</option>`).join('');
+ const colors=classTones.map((name,n)=>`<option value="${n}" ${n===c.tone?'selected':''}>${name}</option>`).join('');
+ const others=db.schedule.filter(row=>sameSubject(row,c));
+ const uncertain=existing&&(!c.title||c.title.endsWith('…'));
+ const shareLabel=c.title.endsWith('…')?'Completar los datos vacíos de los otros bloques de Integración del viernes':'Completar los datos vacíos de los otros bloques de esta materia';
+ const inputs=`<div class="classFields">
+  ${field('Materia','title',c.title,'maxlength="160"'+(existing?'':' required autofocus'),existing?'Nombre por confirmar':'Nombre de la materia')}
+  ${uncertain?'<p class="small">El nombre estaba cortado en el horario. Puedes completarlo después.</p>':''}
+  <div class="roomFields">
+   ${field('Salón','room',c.room,'maxlength="70"','Ej. 204')}
+   ${field('Bloque o edificio','building',c.building,'maxlength="80"','Ej. Bloque 3')}
+  </div>
+  ${field('Docente','teacher',c.teacher,'maxlength="120"','Nombre del profesor o profesora')}
+  ${others.length?`<label class="auto shareClass"><input type="checkbox" name="share"> ${shareLabel} (salón, bloque y docente).</label>`:''}
+  <div class="roomFields">
+   <label class="field">Día<select name="weekday">${options}</select></label>
+   <label class="field">Color<select name="tone">${colors}</select></label>
+   ${field('Inicio','from',classTime(c.from),'type="time" required')}
+   ${field('Fin','to',classTime(c.to),'type="time" required')}
+  </div>
+  ${area('Notas','notes',c.notes,2,'Grupo, enlace de clase o materiales','maxlength="2500"')}
+  ${existing?btn('removeClass','Eliminar clase','Trash2','classRemove danger',`data-id="${c.id}"`):''}
+ </div>`;
+ openBox(existing?'Editar clase':'Añadir clase',inputs,'Guardar clase',data=>{
+  const entry={
+   id:existing?c.id:uid(),title:data.title.trim(),weekday:Number(data.weekday),
+   tone:Number(data.tone),from:classMinutes(data.from),to:classMinutes(data.to),
+   building:data.building.trim(),room:data.room.trim(),teacher:data.teacher.trim(),notes:data.notes.trim()
+  };
+  if(!existing&&!entry.title)return issue('Escribe el nombre de la materia.');
+  if(!validClass(entry))return issue('La hora de fin debe ser posterior al inicio.');
+  if(existing)Object.assign(c,entry);
+  else db.schedule.push(entry);
+  if(data.share){
+   for(const row of others){
+    for(const key of ['room','building','teacher'])if(!row[key])row[key]=entry[key];
+   }
+  }
+  scheduleDay=entry.weekday;
+  const saved=save();
+  closeBox();render();
+  notice(saved?'Horario actualizado':'Descarga una copia para conservar el cambio.');
+ });
+}
+function initSchedule(){
+ Object.assign(actions,{
+  schedule:()=>{
+   scheduleDay=scheduleToday();
+   scheduleView=matchMedia('(max-width: 920px)').matches?'day':'week';
+   go('schedule');
+  },
+  dayView:()=>{scheduleView='day';render()},
+  weekView:()=>{scheduleView='week';render()},
+  chooseDay:data=>{
+   scheduleDay=Number(data.day);scheduleView='day';render();
+  },
+  addClass:()=>classEditor(),
+  editClass:data=>{
+   const entry=db.schedule.find(c=>c.id===data.id);
+   if(entry)classEditor(entry);
+  },
+  removeClass:data=>{
+   const entry=db.schedule.find(c=>c.id===data.id);
+   if(!entry)return;
+   ask('Eliminar clase',`Se quitará ${entry.title||'la clase por confirmar'} del ${weekNames[entry.weekday].toLowerCase()} de ${classTime(entry.from)} a ${classTime(entry.to)}.`,'Eliminar',()=>{
+    db.schedule=db.schedule.filter(c=>c.id!==data.id);
+    save();render()
+   });
+  }
+ });
 }
 launch();
 </script>
