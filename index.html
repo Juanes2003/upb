@@ -618,6 +618,12 @@ dialog::backdrop{background:#10172077;backdrop-filter:blur(3px)}
 #guestBanner:not([hidden])~#taskAlerts{position:static}
 #pairMessage textarea{font-size:1rem;overflow-wrap:anywhere}
 @media(max-width:550px){#guestSaved{order:3;flex-basis:100%;font-size:.86rem} .scheduleCloudRow .link{font-size:.83rem} .syncGroup{gap:7px}}
+
+#rescueBar{background:var(--soft);border-bottom:1px solid var(--line);font-size:.92rem}
+#rescueBar .line{gap:.3rem 1rem;flex-wrap:wrap;padding-block:.42rem}
+#rescueBar .line span{flex:1 1 260px}
+#rescueBar .link{padding-inline:0}
+#rescueItems button{white-space:normal;min-height:44px;height:auto}
 /* Horario de pregrado */
 nav{gap:clamp(16px,2vw,32px)}
 nav button{white-space:nowrap}
@@ -795,6 +801,7 @@ SOFTWARE.
 <header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Margen, ir al cuaderno"><svg viewBox="0 0 36 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.5 16.5h-6a9 9 0 0 1-9-9v-6h6a9 9 0 0 1 9 9zm3 0v-6a9 9 0 0 1 9-9h6v6a9 9 0 0 1-9 9zm0 3h6a9 9 0 0 1 9 9v6h-6a9 9 0 0 1-9-9zm-3 0v6a9 9 0 0 1-9 9h-6v-6a9 9 0 0 1 9-9z"/></svg>Margen</button>
 <nav id="nav" aria-label="Herramientas"></nav><div class="tools" id="tools"></div></div></header>
 <div id="guestBanner" hidden><div class="wrap line"><b>PC prestado</b><span id="guestSaved" role="status"></span><button type="button" class="link" data-a="leaveGuest">Cerrar sesión</button></div></div>
+<div id="rescueBar" role="status" hidden></div>
 <div id="alert"  role="alert" hidden></div>
 <div id="syncWarning" role="status" hidden><div class="wrap line"><span>Hay dos versiones de un mismo cambio.</span><button type="button" class="link" data-a="cloud">Revisar en la nube</button></div></div>
 <div id="taskAlerts" aria-live="polite" hidden></div>
@@ -1012,13 +1019,13 @@ function paintTools(){
  if($('savedLocal'))$('savedLocal').textContent=problem?'Copia local pendiente':'Guardado en este navegador';
  paintCloud();
  $('alert').hidden=!problem;
- $('alert').innerHTML=problem?`<div class="wrap line">${E(problem)} ${btn('download','Descargar copia','Download','secondary')}</div>`:'';
+ $('alert').innerHTML=problem?`<div class="wrap line">${E(problem)} ${lostRaw?btn('rescue','Recuperar cuaderno','Files','secondary'):btn('download','Descargar copia','Download','secondary')}</div>`:'';
 }
 function load(){
  try{
   let raw=bookStore.getItem(KEY);if(raw!==null){db=parseCopy(raw);base=db.rev}
   else db=fresh();
- }catch{db=fresh();problem='No se pudo abrir el almacenamiento local. Conserva tus cambios con una copia.'}
+ }catch{db=fresh();problem='No se pudo abrir el cuaderno. En Copias, pulsa Recuperar cuaderno antes de editar.'}
 }
 function save(onlySelection=false){
  if(problem)return false;
@@ -1027,11 +1034,11 @@ function save(onlySelection=false){
   if((last===null?null:JSON.parse(last).rev)!==base){
    problem='El cuaderno cambió en otra pestaña. Descarga tus cambios antes de volver a abrirlo.';paintTools();return false
   }
-  if(onlySelection){bookStore.setItem(KEY,JSON.stringify(db));return true}
+  if(onlySelection&&base){bookStore.setItem(KEY,JSON.stringify(db));return true}
   db.rev=uid();
   try{bookStore.setItem(KEY,JSON.stringify(db))}
   catch(error){if(error.name!=='QuotaExceededError')throw error;bookStore.removeItem(cloudBaseKey);bookStore.setItem(KEY,JSON.stringify(db))}
-  base=db.rev;scheduleCloud();return true;
+  base=db.rev;if(typeof checkpoint==='function')checkpoint();scheduleCloud();return true;
  }catch{problem='No se pudo guardar en este navegador. Descarga una copia antes de cerrar.';paintTools();return false}
 }
 function download(blob,name){
@@ -1063,6 +1070,10 @@ function nav(){
 }
 function render(up=false){
  nav();paintTools();let p=active();
+ if(cloudMissing&&!base&&!guestMode){
+  $('main').innerHTML='<section class="empty"><h1>Abriendo tu cuaderno</h1><p id="recoveryProgress" role="status">'+E(cloudStatus)+'</p><div class="row">'+btn('cloudRetry','Reintentar','RefreshCw','secondary')+btn('rescue','Recuperar cuaderno','Files','link')+'</div></section>';
+  return;
+ }
  if(!p&&route==='edit')route='home';
  const pages={home:homePage,schedule:schedulePage,grades:gradePage,edit:()=>editor(p),field:()=>report(p),oral:()=>oral(p)};
  const needsWork=!p&&(route==='field'||route==='oral');
@@ -1080,7 +1091,7 @@ function projectSelect(p){
 function backups(){
  if(guestMode)return guestCloudBox();
  openBox('Copias de seguridad',`<p>${problem?E(problem):cloudSettings?'<span id="cloudStatus">'+E(cloudStatus)+'</span>':'Para usar tu cuaderno en el PC y el iPhone, abre la nube en tu PC personal y escanea el QR con el celular.'}</p>
- <div class="stack">${btn('cloud','Copia en la nube','Cloud','primary')}${btn('guestStart','PC prestado','Monitor','secondary')}</div><p>También puedes llevarte el cuaderno en un archivo JSON.</p>
+ <div class="stack">${btn('rescue','Recuperar cuaderno','Files','secondary')}${btn('cloud','Copia en la nube','Cloud','primary')}${btn('guestStart','PC prestado','Monitor','secondary')}</div><p>También puedes llevarte el cuaderno en un archivo JSON.</p>
  <div class="stack">${btn('download','Descargar copia completa','Download','primary')}${btn('restore','Abrir una copia guardada','Upload','secondary')}</div>
  <p class="small">La copia es un archivo JSON sin cifrar. Guárdala en un lugar privado si contiene entrevistas.</p>`);
 }
@@ -1144,9 +1155,16 @@ function initCore(){
  });
  window.addEventListener('beforeunload',e=>{if(problem||(guestMode&&guestDirty()&&!guestSigningOut)){e.preventDefault();e.returnValue=''}});
 }
-function launch(){load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();initSchedule();
+async function launch(){
+ if(!guestMode){
+  $('main').textContent='Abriendo tu cuaderno…';
+  await prepareStorage();
+  Object.assign(actions,{rescue,saveAccess});
+ }
+ load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();initSchedule();
  if(guestMode){initGuest();return}
- if(!problem&&!base)save();render();paintCloud();initDeviceLink()}
+ if(!problem&&!base&&!cloudMissing&&cloudSettings)save();
+ checkpoint();render();paintCloud();initDeviceLink()}
 const listNames={prep:['Antes del primer día','Otra cosa que quieras preparar'],questions:['Preguntas','Escribe una pregunta'],shots:['Lista de tomas','Añade una toma o escena'],checks:['Requisitos de entrega','Añade un requisito de la rúbrica']};
 function getList(k){return k==='prep'?db.prep:active()[k]}
 function countList(k){const list=getList(k);return `${list.filter(x=>x.done).length} de ${list.length}`}
@@ -1655,12 +1673,14 @@ function paintCloud(){
  const status=$('cloudStatus'),badge=$('cloudBadge'),foot=$('savedLocal');
  if($('guestSaved'))$('guestSaved').textContent=cloudStatus;
  if($('scheduleCloudText'))$('scheduleCloudText').textContent=cloudSettings?cloudStatus:'Conectar dispositivos';
+ if($('recoveryProgress'))$('recoveryProgress').textContent=cloudStatus;
  if(status){status.textContent=cloudStatus;status.dataset.state=cloudMode}
  if(badge){
   badge.title=cloudStatus;
   badge.dataset.state=cloudMode;
   badge.setAttribute('aria-label','Copia en la nube. '+cloudStatus);
  }
+ if(typeof paintRescue==='function')paintRescue();
  if(foot&&cloudSettings&&!problem)foot.textContent=cloudStatus;
  if($('cloudLabel'))$('cloudLabel').textContent=cloudLabel?'Cuaderno · '+cloudLabel:'Mi cuaderno';
  if($('reviewChanges'))$('reviewChanges').hidden=!cloudConflict;
@@ -1674,6 +1694,7 @@ function showStatus(message,mode='waiting'){
 function setReady(){
  cloudLastCheck=Date.now();
  cloudFailures=0;cloudConflict=false;cloudDeferred=false;cloudMissing=false;
+ if(typeof checkpoint==='function')checkpoint();
  showStatus('Sincronizado · '+new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}),'ok');
 }
 function pauseConflict(){
@@ -1736,7 +1757,7 @@ function installNotebook(next,config){
   if(previous===null)bookStore.removeItem(KEY);else bookStore.setItem(KEY,previous);
   throw err;
  }
- db=next;base=db.rev;
+ db=next;base=db.rev;if(typeof checkpoint==='function')checkpoint(true);
 }
 function confirmSaved(config,record){
  rememberCloud(verifiedConfig(config.code,record));cacheCommon(record.book);
@@ -1751,15 +1772,18 @@ function acceptRemote(config,record){
   throw Error('No se encontró el cuaderno en la nube. Conservé lo que tienes aquí. Revisa la clave.');
  }
  const remote=record.book;
- if(remote.rev===db.rev&&sameNotebook(remote,db)||(!cloudMissing&&remote.rev===config.rev&&remote.rev!==db.rev)){
+ if(!cloudMissing&&!guestMode&&typeof isStarter==='function'&&isStarter(remote)&&!isStarter(db)&&db.rev===config.rev){
+  pauseConflict();return
+ }
+ if(!cloudMissing&&((remote.rev===db.rev&&sameNotebook(remote,db))||(remote.rev===config.rev&&remote.rev!==db.rev))){
   confirmSaved(config,record);return
  }
- if(sameNotebook(db,remote)){
+ if(!cloudMissing&&sameNotebook(db,remote)){
   const chosen=keepSelection(cloneCopy(remote),db);
   installNotebook(chosen,verifiedConfig(config.code,record));cacheCommon(remote);setReady();return
  }
  const dirty=!cloudMissing&&db.rev!==config.rev;
- const next=cloudMissing?joinNotebooks(remote,db):dirty?reconcileBooks(lastCommon(),db,remote):keepSelection(cloneCopy(remote),db);
+ const next=cloudMissing?(base===null?cloneCopy(remote):joinNotebooks(remote,db)):dirty?reconcileBooks(lastCommon(),db,remote):keepSelection(cloneCopy(remote),db);
  if(!next){pauseConflict();return}
  if(!safeToRefresh()){
   cloudDeferred=true;
@@ -1774,7 +1798,7 @@ function acceptRemote(config,record){
  if(!$('dialog')?.open)notice('Se actualizaron los datos del otro dispositivo.');
 }
 async function writeRemote(config,identity){
- const book=cloneCopy(db);
+ const book=parseCopy(JSON.stringify(db));
  const data=await encryptedCopy(identity.key,JSON.stringify(book));
  if(!intact(config))return;
  if(!config.etag||config.etag==='null_etag'&&config.rev)throw Error('Revisa la copia en la nube antes de guardar.');
@@ -1835,13 +1859,24 @@ function initCloud(){
  }catch{cloudSettings=null}
  if(cloudSettings){
   // A missing local database must never replace the last confirmed copy.
-  cloudMissing=!!cloudSettings.recoverFirst||(base===null&&!!cloudSettings.rev);
+  cloudMissing=!!cloudSettings.recoverFirst||!!cloudSettings.rev&&(base===null||
+    (base!==cloudSettings.rev&&typeof isStarter==='function'&&isStarter(db)));
   if(cloudMissing&&!cloudSettings.recoverFirst&&!problem){
    try{rememberCloud({...cloudSettings,recoverFirst:true})}
    catch{problem='No se pudo preparar la recuperación. Descarga una copia antes de cerrar.'}
   }
-  if(!cloudMissing&&db.rev===cloudSettings.rev)cacheCommon(db);
-  showStatus('Buscando cambios…','busy');
+  if(!cloudMissing&&db.rev===cloudSettings.rev){
+   if(!guestMode&&typeof isStarter==='function'&&isStarter(db)){
+    const old=readBook(readStored(cloudBaseKey));
+    if(old&&!isStarter(old)){
+     try{bookStore.setItem('margen.antesDeRecuperar',JSON.stringify(old))}catch{}
+     rescueNote='Encontré otra copia local con cambios. Revísala antes de continuar.';
+     pauseConflict();
+    }
+   }
+   if(!cloudConflict)cacheCommon(db);
+  }
+  if(!cloudConflict)showStatus('Buscando cambios…','busy');
  }
  initCloudUI();
  function wake(){
@@ -1910,6 +1945,7 @@ function cloudBox(){
    <p class="small">Abre una ventana privada en el computador prestado. Autoriza el acceso con tu iPhone y cierra la sesión cuando termines.</p>
    ${btn('guestStart','PC prestado','Monitor','secondary')}
   </section>
+  <div class="stack">${btn('rescue','Recuperar cuaderno','Files','secondary')}</div>
   <details class="accessRecovery"><summary>Recuperación y copias anteriores</summary>
    <div class="stack">
     ${linked?btn('cloudKey','Guardar acceso de emergencia','Download','link'):''}
@@ -2021,7 +2057,7 @@ async function recoverCloud(input,pair=false,invite=null){
   });
  }
  const linking=code!==cloudSettings?.code;
- if(!linking&&pair&&!cloudConflict){
+ if(!linking&&pair&&!cloudConflict&&!cloudMissing){
   cloudPairing=false;closeBox();cloudBox();scheduleCloud(0);
   const line=$('syncCopied');if(line){line.hidden=false;line.textContent='Este dispositivo ya usa esa clave.'}
   return;
@@ -2092,6 +2128,7 @@ function initCloudUI(){
   cloudKey:()=>showKey(cloudSettings.code),
   cloudRead:()=>recoverCloud(cloudSettings.code)
  });
+ if(!guestMode&&typeof rescue==='function')Object.assign(actions,{rescue,saveAccess});
  if(guestMode)for(const name of ['cloudOpen','cloudPrevious','cloudCopy','cloudKey','connectPhone','guestStart'])delete actions[name];
 }
 function suggestedStep(title, smaller=false) {
@@ -4152,7 +4189,9 @@ function startFirstPC(){
  if(!globalThis.crypto?.subtle)throw Error('Usa el enlace HTTPS de GitHub Pages para conectar tu cuaderno.');
  if(!intact(null))throw Error('Vuelve a abrir Margen en la pestaña donde lo usas.');
  const code='MG1-'+encodeBytes(crypto.getRandomValues(new Uint8Array(32)));
+ if(!base&&!save())throw Error('El navegador no pudo guardar los datos. Revisa Copias.');
  rememberCloud({code,etag:'null_etag',rev:'',saved:''});
+ if(typeof checkpoint==='function')checkpoint();
  cloudBase=null;cloudMissing=false;cloudConflict=false;cloudLabel='';cloudFailures=0;
  showStatus('Guardando tu cuaderno…','busy');paintTools();
 }
@@ -4432,6 +4471,169 @@ function initGuest(){
  window.addEventListener('pagehide',disposeGuest);
  window.addEventListener('pageshow',e=>{if(e.persisted&&guestClosed)location.replace(webAddress()+'?prestado=fin')});
  beginGuest();
+}
+// The regular notebook is still written synchronously. IndexedDB is an
+// independent second copy, only on personal devices, never in guest mode.
+let vault=null, rescueNote='', lostRaw='', recentlyRecovered=false;
+function validAccess(c){return c&&typeof c.code==='string'&&/^MG1-[\w-]{43}$/.test(c.code)}
+function readBook(raw){try{return parseCopy(raw)}catch{return null}}
+function readStored(k){try{return bookStore.getItem(k)}catch{return null}}
+function readConfig(){try{const c=JSON.parse(readStored(cloudSettingsKey));return validAccess(c)?c:null}catch{return null}}
+function isStarter(b){
+ if(!b||b.projects.length!==1||!b.projects[0].example)return false;
+ const d=fresh();d.projects[0].id=b.projects[0].id;
+ return sameNotebook(d,b);
+}
+function openVault(){
+ if(guestMode||!globalThis.indexedDB)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  let finished=false;
+  const finish=v=>{if(finished){v?.close();return}finished=true;clearTimeout(timer);resolve(v)};
+  const timer=setTimeout(()=>finish(null),2300);
+  const req=indexedDB.open('Margen.respaldo',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('copias');
+  req.onerror=req.onblocked=()=>finish(null);
+  req.onsuccess=()=>{const v=req.result;v.onversionchange=()=>{v.close();vault=null};finish(v)};
+ });
+}
+function vaultGet(k){
+ if(guestMode||!vault)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  try{
+   const q=vault.transaction('copias').objectStore('copias').get(k);
+   q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>resolve(null);
+  }catch{resolve(null)}
+ });
+}
+function checkpoint(force=false){
+ if(guestMode||!vault||problem||!base||cloudMissing||!db||db.rev!==base)return;
+ try{
+  const raw=JSON.stringify(db);
+  if(!readBook(raw))return;
+  const cfg=cloudSettings?{...cloudSettings}:null;
+  if(isStarter(db)&&(!cfg||cloudConflict))return;
+  const saved={raw,cfg,time:Date.now(),rev:base};
+  const tx=vault.transaction('copias','readwrite'),s=tx.objectStore('copias');
+  const r=s.get('actual');
+  r.onsuccess=()=>{
+   const old=r.result;
+   // Never let a delayed write from a stale tab replace the latest copy.
+   if(readStored(KEY)!==raw||readConfig()?.code!==cfg?.code)return;
+   if(old?.raw===raw&&old.cfg?.etag===cfg?.etag&&old.cfg?.code===cfg?.code)return;
+   if(old&&old.rev!==saved.rev&&(!old.hasHistory||force||old.cfg?.code!==cfg?.code||old.bucket!==Math.floor(saved.time/900000))){
+    const n=((old.n||0)+1)%6;
+    s.put({raw:old.raw,time:old.time},'version'+n);
+    saved.n=n;saved.hasHistory=true;
+   }else{saved.n=old?.n||0;saved.hasHistory=old?.hasHistory||false}
+   saved.bucket=Math.floor(saved.time/900000);
+   s.put(saved,'actual');
+  };
+  tx.onabort=()=>{rescueNote='No se pudo actualizar el respaldo adicional. Descarga una copia en Copias.';paintRescue()};
+ }catch{}
+}
+async function prepareStorage(){
+ if(guestMode)return;
+ try{vault=await openVault()}catch{}
+ try{
+  const mirror=await vaultGet('actual');
+  const raw=bookStore.getItem(KEY),here=readBook(raw),cfg=readConfig();
+  const shadow=readBook(mirror?.raw),backup=readBook(readStored(cloudBaseKey));
+  const access=validAccess(mirror?.cfg)?mirror.cfg:null;
+  const same=access&&(!cfg||cfg.code===access.code);
+  let chosen=null,restoreCfg=null;
+  if(!here||(!cfg&&isStarter(here)&&shadow&&!isStarter(shadow)&&(!access||same))){
+   if(shadow&&(!cfg||same)&&( !cfg||cfg.rev===access.rev||cfg.rev===shadow.rev||cfg.recoverFirst)){
+    chosen=shadow;restoreCfg=cfg||access;
+   }else if(backup&&(!cfg||backup.rev===cfg.rev)){
+    chosen=backup;restoreCfg=cfg;
+   }
+  }else if(!cfg&&same&&shadow&&here.rev===shadow.rev){
+   restoreCfg=access;
+  }
+  if(raw!==null&&!here){
+   // Preserve the unreadable original before trying any other copy.
+   bookStore.setItem('margen.original.'+Date.now(),raw);
+   lostRaw=raw;
+   if(!chosen&&!cfg)rescueNote='La copia local no se pudo leer. Conservé el archivo original.';
+   if(!chosen)bookStore.removeItem(KEY);
+  }
+  if(restoreCfg&&!cfg)bookStore.setItem(cloudSettingsKey,JSON.stringify(restoreCfg));
+  if(chosen)bookStore.setItem(KEY,JSON.stringify(chosen));
+  if(chosen||restoreCfg&&!cfg)recentlyRecovered=true;
+  if(!chosen&&!here&&!cfg&&access)bookStore.setItem(cloudSettingsKey,JSON.stringify({...access,recoverFirst:true}));
+ }catch{rescueNote='No pude verificar el respaldo adicional. Revisa las copias disponibles.'}
+}
+function paintRescue(){
+ if(guestMode||typeof document==='undefined')return;
+ const bar=$('rescueBar');if(!bar)return;
+ const missing=!cloudSettings&&isStarter(db);
+ const unprotected=cloudSettings&&cloudSettings.rev&&!cloudConflict&&!cloudMissing&&readStored('margen.accesoGuardado')!==cloudSettings.code.slice(-10);
+ const text=rescueNote||(cloudMissing?'Recuperando el cuaderno de la nube. Espera antes de editar.':recentlyRecovered?'Recuperé tu copia de este navegador. Revisa el contenido.':missing?'Este navegador muestra el ejemplo inicial. ¿Ya tenías un cuaderno?':unprotected?'Guarda tu acceso una vez para recuperar el cuaderno si pierdes los datos del navegador.':'');
+ const offer=unprotected&&!rescueNote&&!recentlyRecovered;
+ bar.hidden=!text;
+ const action=offer?'saveAccess':'rescue';
+ bar.innerHTML=text?'<div class="wrap line"><span>'+E(text)+'</span>'+btn(action,offer?'Guardar acceso':'Recuperar cuaderno',offer?'Download':'Files','link')+'</div>':'';
+}
+function saveAccess(){
+ if(guestMode||!cloudSettings)return;
+ const code=cloudSettings.code;
+ openBox('Guarda tu acceso privado','<p>Guarda <b>Clave-de-Margen.txt</b> en Archivos o en una carpeta privada. Permite volver a abrir tu cuaderno de la nube aunque cambies de navegador. No lo subas a GitHub ni lo compartas.</p><div class="stack">'+btn('getAccess','Descargar acceso','Download','primary')+btn('haveAccess','Ya lo guardé','','secondary')+'</div>');
+ actions.getAccess=()=>keyDownload(code);
+ actions.haveAccess=()=>{
+  if(cloudSettings?.code===code)try{bookStore.setItem('margen.accesoGuardado',code.slice(-10))}catch{}
+  closeBox();paintRescue();
+ };
+}
+async function rescue(){
+ if(guestMode)return;
+ recentlyRecovered=false;
+ const modalText='Busca en este navegador o abre el archivo que guardaste. Si usabas otro navegador, vuelve al enlace original en ese navegador y en una ventana normal.';
+ openBox('Recuperar cuaderno','<p>'+modalText+'</p><div id="rescueItems" class="stack"></div>');
+ const target=$('rescueItems');
+ const versions=await Promise.all(['actual',...Array.from({length:6},(_,i)=>'version'+i)].map(vaultGet));
+ if(!target||target!==$('rescueItems')||!$('dialog').open)return;
+ const seen=new Set([db.rev]),items=[];
+ function add(b,label){
+  if(!b||seen.has(b.rev)||isStarter(b))return;
+  seen.add(b.rev);items.push({b,label});
+ }
+ const previous=previousNotebook();
+ add(readBook(readStored(cloudBaseKey)),'Última sincronización local');
+ add(readBook(JSON.stringify(previous?.book)),'Antes de vincular');
+ for(const v of versions.filter(Boolean).sort((a,b)=>b.time-a.time)){
+  add(readBook(v.raw),new Date(v.time).toLocaleString('es-CO'));
+ }
+ let original=lostRaw||(!readBook(readStored(KEY))&&readStored(KEY));
+ if(!original)try{
+  const id=Object.keys(localStorage).filter(k=>/^margen\.original\.\d+$/.test(k)).sort().pop();
+  if(id)original=readStored(id);
+ }catch{}
+ actions.original=()=>download(new Blob([original],{type:'application/json'}),'Margen-original.json');
+ actions.peekCopy=(_,n)=>{
+  const {b,label}=items[n],start=db.rev;
+  const joined=joinNotebooks(b,db);
+  const info=b.schedule.filter(c=>c.room||c.teacher).slice(0,3).map(c=>[c.title,c.room,c.teacher].filter(Boolean).join(' · '));
+  actions.exportVersion=()=>download(new Blob([JSON.stringify(b)],{type:'application/json'}),'Margen-rescate-'+day()+'.json');
+  openBox('Revisar copia',bookLine(label,b)+'<p>'+E(info.join(' / '))+'</p>'+btn('exportVersion','Descargar esta versión','Download','secondary')+'<p>Al combinar, se conservarán los trabajos actuales y las versiones distintas. Revisa si hay duplicados.</p>',problem?'Volver':'Combinar con mi cuaderno',()=>{
+   if(problem)return rescue();
+   if(start!==db.rev||cloudBusy||cloudMissing||cloudConflict)return issue('Espera a que se actualice la nube y revisa la copia otra vez.');
+   try{
+    if(!intact(cloudSettings))throw Error();
+    bookStore.setItem('margen.antesDeRecuperar',JSON.stringify(db));
+   }catch{return issue('No se pudo respaldar la versión actual. Descarga esta copia antes de continuar.')}
+   db=cloneCopy(joined);if(!save())return issue('No se pudo guardar. Descarga la versión antes de cerrar.');
+   closeBox();go('home');notice('Cuaderno recuperado. Revisa tus cambios.');
+  });
+ };
+ add(readBook(readStored('margen.antesDeRecuperar')),'Antes de recuperar');
+ actions.checkOld=()=>recoverCloud(previous.code,true);
+ target.innerHTML=(original?btn('original','Descargar original sin modificar','Download','secondary'):'')+
+ (cloudSettings?btn('cloudRead','Revisar la copia de la nube','Cloud','primary'):'')+
+ (validAccess(previous)&&previous.code!==cloudSettings?.code?btn('checkOld','Buscar en la nube anterior','Cloud','secondary'):'')+
+ (items.length?'<h3>Copias de este navegador</h3>'+items.map(({b,label},n)=>btn('peekCopy',E(label)+' · '+b.tasks.length+' tareas · '+b.schedule.filter(c=>c.room).length+' con salón','Files','secondary',numAttr(n))).join(''):'<p class="small">No encontré otras versiones locales con cambios.</p>')+
+ btn('cloudOpen','Abrir clave de acceso (.txt)','FileText','secondary')+btn('restore','Abrir copia completa (.json)','Upload','secondary')+
+ (cloudSettings?btn('saveAccess','Guardar acceso privado','Download','link'):'')+
+ '<p class="small">Si el otro equipo aún tiene tu cuaderno, descarga una copia allí antes de vincularlo. Para un PC compartido usa «PC prestado».</p>';
 }
 launch();
 </script>
