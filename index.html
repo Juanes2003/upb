@@ -594,6 +594,30 @@ dialog::backdrop{background:#10172077;backdrop-filter:blur(3px)}
 .bookCompare p{margin-top:3px}
 #savedKeyView{min-width:0;grid-template-columns:minmax(0,1fr)}
 @media(max-width:375px){.bar:has(#cloudBadge) .brand{gap:5px;font-size:1.17rem}.tools:has(#cloudBadge) button{width:30px;min-width:29px}.bottom{flex-wrap:wrap}}
+
+.scheduleCloudRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 15px;margin-top:10px}
+.scheduleCloudRow .link{font-size:.9rem;min-height:37px;text-align:left;padding-block:6px}
+.scheduleCloudRow .link:first-child{color:var(--blue)}
+.scheduleCloudRow .ic{width:17px}
+.scheduleCloudRow+.classHint{margin-top:4px}
+#inviteCode{background:#fff;display:block;border-radius:10px;width:min(250px,100%);height:auto;margin:0 auto;image-rendering:pixelated}
+.accessRecovery{border-top:1px solid var(--line);padding-top:12px;font-size:.9rem;color:var(--dim)}
+.accessRecovery summary{cursor:pointer;padding-block:5px}
+.accessRecovery .stack{gap:0}
+#guestBanner{background:var(--mist);color:var(--blue);position:sticky;top:0;z-index:7}
+#guestBanner .line{padding-block:6px;gap:4px 12px}
+#guestSaved{font-size:.92rem;flex:1;text-align:center}
+#guestBanner .link{min-height:34px}
+#app.guestLocked>:not(main){display:none!important}
+.guestWelcome{max-width:490px;text-align:center;margin:auto;padding:clamp(30px,9vh,100px) 0}
+.guestWelcome h1{margin-top:10px}
+.guestWelcome p{margin:17px 0}
+.guestWelcome .row{justify-content:center}
+.deviceNumber{font-size:1.85rem;font-variant-numeric:tabular-nums;letter-spacing:.095em;text-align:center;display:block;color:var(--blue);line-height:1.2;margin:8px auto 0}
+#guestMessage{color:var(--dim);font-size:.93rem}
+#guestBanner:not([hidden])~#taskAlerts{position:static}
+#pairMessage textarea{font-size:1rem;overflow-wrap:anywhere}
+@media(max-width:550px){#guestSaved{order:3;flex-basis:100%;font-size:.86rem} .scheduleCloudRow .link{font-size:.83rem} .syncGroup{gap:7px}}
 /* Horario de pregrado */
 nav{gap:clamp(16px,2vw,32px)}
 nav button{white-space:nowrap}
@@ -718,7 +742,7 @@ dialog:has(.classFields) #err{padding-bottom:16px}
  .classTools .primary{font-size:.84rem;gap:4px;padding-inline:8px}
  .classDays button{font-size:.84rem}
 }</style>
-<script>try{let t=localStorage.getItem('margen.tema');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch{}</script>
+<script>try{let t=new URLSearchParams(location.search).has('prestado')?null:localStorage.getItem('margen.tema');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch{}</script>
 </head>
 <body>
 <!-- ISC License
@@ -765,12 +789,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
-<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icArchive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="icAudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="icBell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="icBook" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="icBookMarked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="icBookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="icBookOpenText" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol id="icBookText" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></symbol><symbol id="icCalculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="icCalendarCheck" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="icCalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="icCamera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="icCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="icCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="icCheckSquare" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="icChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="icCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="icCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="icClapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol><symbol id="icClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="icClock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="icCloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="icCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="icCornerDownLeft" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol><symbol id="icDownload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="icEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="icEye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="icFileDown" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol id="icFilePenLine" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="icFilePlus" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol><symbol id="icFileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="icFiles" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol><symbol id="icFolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="icGraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="icHeadphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="icInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="icLibrary" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="icListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="icListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="icListMusic" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M11 19H3"/><path d="M21 16V5"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="icMapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="icMenu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="icMic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol><symbol id="icMoon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="icNotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="icPause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="icPenLine" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol><symbol id="icPencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="icPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="icPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="icPrinter" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="icQuote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol><symbol id="icRefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="icRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="icSave" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="icScrollText" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="icSearch" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="icSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="icTimer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="icTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="icUpload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="icX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icArchive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="icAudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="icBell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="icBook" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="icBookMarked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="icBookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="icBookOpenText" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol id="icBookText" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M8 11h8"/><path d="M8 7h6"/></symbol><symbol id="icCalculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="icCalendarCheck" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="icCalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="icCamera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="icCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="icCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="icCheckSquare" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="icChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="icCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="icCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="icClapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol><symbol id="icClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="icClock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="icCloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="icCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="icCornerDownLeft" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol><symbol id="icDownload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="icEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="icEye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="icFileDown" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol id="icFilePenLine" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol id="icFilePlus" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol><symbol id="icFileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="icFiles" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol><symbol id="icFolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="icGraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="icHeadphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="icInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="icLibrary" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="icListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="icListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="icListMusic" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M11 19H3"/><path d="M21 16V5"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="icLogOut" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol><symbol id="icMapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="icMenu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="icMic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol><symbol id="icMonitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="icMoon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="icNotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="icPause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="icPenLine" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol><symbol id="icPencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="icPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="icPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="icPrinter" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="icQrCode" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="icQuote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol><symbol id="icRefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="icRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="icSave" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="icScrollText" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="icSearch" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="icSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="icTimer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="icTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="icUpload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="icX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></defs></svg>
 
 <div id="app">
 <header><div class="wrap bar"><button class="brand" data-a="home" aria-label="Margen, ir al cuaderno"><svg viewBox="0 0 36 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.5 16.5h-6a9 9 0 0 1-9-9v-6h6a9 9 0 0 1 9 9zm3 0v-6a9 9 0 0 1 9-9h6v6a9 9 0 0 1-9 9zm0 3h6a9 9 0 0 1 9 9v6h-6a9 9 0 0 1-9-9zm-3 0v6a9 9 0 0 1-9 9h-6v-6a9 9 0 0 1 9-9z"/></svg>Margen</button>
 <nav id="nav" aria-label="Herramientas"></nav><div class="tools" id="tools"></div></div></header>
-<div id="alert" role="alert" hidden></div>
+<div id="guestBanner" hidden><div class="wrap line"><b>PC prestado</b><span id="guestSaved" role="status"></span><button type="button" class="link" data-a="leaveGuest">Cerrar sesión</button></div></div>
+<div id="alert"  role="alert" hidden></div>
 <div id="syncWarning" role="status" hidden><div class="wrap line"><span>Hay dos versiones de un mismo cambio.</span><button type="button" class="link" data-a="cloud">Revisar en la nube</button></div></div>
 <div id="taskAlerts" aria-live="polite" hidden></div>
 <main id="main" class="wrap" tabindex="-1"></main>
@@ -953,6 +978,13 @@ function mergeSchedule(current, incoming){
  return rows;
 }
 const $=id=>document.getElementById(id);
+const guestMode=typeof location!=='undefined'&&new URLSearchParams(location.search).has('prestado');
+const bookStore=guestMode?(()=>{
+ const map=new Map();
+ return {getItem:key=>map.get(key)??null,setItem:(key,val)=>map.set(key,String(val)),removeItem:key=>map.delete(key),clear:()=>map.clear()};
+})():{
+ getItem:key=>localStorage.getItem(key),setItem:(key,val)=>localStorage.setItem(key,val),removeItem:key=>localStorage.removeItem(key)
+};
 const KEY='margen.cuaderno.v1';
 const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const i=(name,sz=19)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#ic${name}"/></svg>`;
@@ -975,7 +1007,7 @@ function paintTools(){
  const dark=document.documentElement.dataset.theme==='dark';
  document.querySelector('meta[name=theme-color]').content=dark?'#15181d':'#fcfbf7';
  $('tools').innerHTML=ib('taskAll','Mis tareas y avisos','Bell','id="taskBell"')+btn('backups','<span>Copias</span>',problem?'CircleAlert':'Download',problem?'attention':'','',problem?'Guardar una copia ahora':'Copias de seguridad')+
- (cloudSettings?ib('cloud','Copia en la nube. '+cloudStatus,'Cloud','id="cloudBadge"'):'')+ib('theme',dark?'Activar tema claro':'Activar tema oscuro',dark?'Sun':'Moon')+ib('help','Cómo usar Margen','CircleHelp');
+ ib('cloud',cloudSettings?'Copia en la nube. '+cloudStatus:'Conectar dispositivos','Cloud','id="cloudBadge"')+ib('theme',dark?'Activar tema claro':'Activar tema oscuro',dark?'Sun':'Moon')+ib('help','Cómo usar Margen','CircleHelp');
  refreshAlerts();
  if($('savedLocal'))$('savedLocal').textContent=problem?'Copia local pendiente':'Guardado en este navegador';
  paintCloud();
@@ -984,21 +1016,21 @@ function paintTools(){
 }
 function load(){
  try{
-  let raw=localStorage.getItem(KEY);if(raw!==null){db=parseCopy(raw);base=db.rev}
+  let raw=bookStore.getItem(KEY);if(raw!==null){db=parseCopy(raw);base=db.rev}
   else db=fresh();
  }catch{db=fresh();problem='No se pudo abrir el almacenamiento local. Conserva tus cambios con una copia.'}
 }
 function save(onlySelection=false){
  if(problem)return false;
  try{
-  const last=localStorage.getItem(KEY);
+  const last=bookStore.getItem(KEY);
   if((last===null?null:JSON.parse(last).rev)!==base){
    problem='El cuaderno cambió en otra pestaña. Descarga tus cambios antes de volver a abrirlo.';paintTools();return false
   }
-  if(onlySelection){localStorage.setItem(KEY,JSON.stringify(db));return true}
+  if(onlySelection){bookStore.setItem(KEY,JSON.stringify(db));return true}
   db.rev=uid();
-  try{localStorage.setItem(KEY,JSON.stringify(db))}
-  catch(error){if(error.name!=='QuotaExceededError')throw error;localStorage.removeItem(cloudBaseKey);localStorage.setItem(KEY,JSON.stringify(db))}
+  try{bookStore.setItem(KEY,JSON.stringify(db))}
+  catch(error){if(error.name!=='QuotaExceededError')throw error;bookStore.removeItem(cloudBaseKey);bookStore.setItem(KEY,JSON.stringify(db))}
   base=db.rev;scheduleCloud();return true;
  }catch{problem='No se pudo guardar en este navegador. Descarga una copia antes de cerrar.';paintTools();return false}
 }
@@ -1046,8 +1078,9 @@ function projectSelect(p){
  return `<label class="pick"><span>Trabajo</span><select id="pickWork" aria-label="Elegir trabajo">${db.projects.map(z=>`<option value="${z.id}" ${p.id===z.id?'selected':''}>${E(z.title)}</option>`).join('')}</select></label>`
 }
 function backups(){
- openBox('Copias de seguridad',`<p>${problem?E(problem):cloudSettings?'<span id="cloudStatus">'+E(cloudStatus)+'</span>':'Los cambios se guardan aquí. Para tenerlos en el PC y el iPhone, usa la misma clave en ambos.'}</p>
- ${btn('cloud','Copia en la nube','Cloud','primary')}<p>También puedes llevarte el cuaderno en un archivo JSON.</p>
+ if(guestMode)return guestCloudBox();
+ openBox('Copias de seguridad',`<p>${problem?E(problem):cloudSettings?'<span id="cloudStatus">'+E(cloudStatus)+'</span>':'Para usar tu cuaderno en el PC y el iPhone, abre la nube en tu PC personal y escanea el QR con el celular.'}</p>
+ <div class="stack">${btn('cloud','Copia en la nube','Cloud','primary')}${btn('guestStart','PC prestado','Monitor','secondary')}</div><p>También puedes llevarte el cuaderno en un archivo JSON.</p>
  <div class="stack">${btn('download','Descargar copia completa','Download','primary')}${btn('restore','Abrir una copia guardada','Upload','secondary')}</div>
  <p class="small">La copia es un archivo JSON sin cifrar. Guárdala en un lugar privado si contiene entrevistas.</p>`);
 }
@@ -1059,13 +1092,13 @@ function helper(){
  <h3>${i('Camera')} Reportería</h3><p>Elige un trabajo, prepara las preguntas y las fotos. Anota quién habló y en qué minuto. Antes de grabar o publicar, acuerda con la persona cómo usarás su material.</p>
  <h3>${i('Mic')} Ensayo oral</h3><p>Trae el borrador, marca el tiempo y lee en voz alta. Pulsa Terminé justo al acabar para medir tu ritmo. El ensayo usa un cronómetro y no graba audio.</p>
  <h3>${i('Calculator')} Notas</h3><p>Simula cada materia en escala de 0 a 5. Una nota vacía queda pendiente y un cero sí cuenta. Los porcentajes corresponden al curso entero.</p>
- <h3>${i('Cloud')} Sincronización automática</h3><p>Abre Copias → Copia en la nube. Actívala una sola vez en el PC. Cuando diga Sincronizado, copia tu clave. En el iPhone, elige Vincular con el PC y usa esa misma clave. Ambos mostrarán el mismo identificador. Margen envía tus cambios y busca los del otro dispositivo mientras está abierto. Si trabajas sin conexión, vuelve a abrirlo con internet para sincronizar lo que quedó pendiente.</p>
+ <h3>${i('Cloud')} Sincronización automática</h3><p>Usa la nube en el PC personal y elige Conectar iPhone. Escanea el QR en Safari y confirma la unión una vez. Para un computador de la U, elige PC prestado en ese equipo y autoriza la sesión desde tu iPhone. Espera a ver Sincronizado antes de salir.</p>
  <h3>${i('Download')} Tus archivos</h3><p>Abre el HTML descargado en el navegador. Todo funciona sin conexión. Las copias JSON permiten trasladar el cuaderno entre dispositivos.</p></div>`,'Entendido',closeBox);
 }
 function initCore(){
  Object.assign(actions,{home:()=>go('home'),field:()=>go('field'),oral:()=>go('oral'),grades:()=>go('grades'),
  close:closeBox,help:helper,theme:()=>{
-  let root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('margen.tema',root.dataset.theme)}catch{}paintTools()
+  let root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{bookStore.setItem('margen.tema',root.dataset.theme)}catch{}paintTools()
  },backups,download:()=>{
    download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'Margen-'+day()+'-'+String(Date.now()).slice(-5)+'.json');closeBox()
  },restore:()=>{$('import').value='';$('import').click()}});
@@ -1109,9 +1142,11 @@ function initCore(){
   if(t.id==='pickCourse'){db.course=t.value;save(true);render()}
   if(t.dataset.done){const d=t.dataset;getList(d.done)[+d.n].done=t.checked;save();updateList(d.done)}
  });
- window.addEventListener('beforeunload',e=>{if(problem){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('beforeunload',e=>{if(problem||(guestMode&&guestDirty()&&!guestSigningOut)){e.preventDefault();e.returnValue=''}});
 }
-function launch(){load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();initSchedule();if(!problem&&!base)save();render();paintCloud()}
+function launch(){load();initCore();initWork();initField();initOral();initGrade();initCloud();initTasks();initSchedule();
+ if(guestMode){initGuest();return}
+ if(!problem&&!base)save();render();paintCloud();initDeviceLink()}
 const listNames={prep:['Antes del primer día','Otra cosa que quieras preparar'],questions:['Preguntas','Escribe una pregunta'],shots:['Lista de tomas','Añade una toma o escena'],checks:['Requisitos de entrega','Añade un requisito de la rúbrica']};
 function getList(k){return k==='prep'?db.prep:active()[k]}
 function countList(k){const list=getList(k);return `${list.filter(x=>x.done).length} de ${list.length}`}
@@ -1544,6 +1579,10 @@ function decodeBytes(value) {
  return Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')), c => c.charCodeAt(0));
 }
 async function cloudIdentity(code) {
+ if(guestMode){
+  if(code!=='temporary'||!guestCredential||!guestActive||guestClosed)throw Error('La sesión ha terminado.');
+  return guestCredential;
+ }
  if (!globalThis.crypto?.subtle) throw Error('Abre Margen en un navegador con cifrado disponible, desde el archivo descargado o por HTTPS.');
  if (!/^MG1-[A-Za-z0-9_-]{43}$/.test(code)) throw Error('Revisa la clave completa, incluido MG1-.');
  const raw = decodeBytes(code.slice(4));
@@ -1584,36 +1623,38 @@ let cloudAgain=false, cloudDeferred=false, cloudMissing=false, cloudPairing=fals
 let cloudFailures=0, cloudSerial=0;
 
 function rememberCloud(config){
- localStorage.setItem(cloudSettingsKey,JSON.stringify(config));
+ bookStore.setItem(cloudSettingsKey,JSON.stringify(config));
  cloudSettings=config;
 }
 function cacheCommon(record){
  cloudBase=cloneCopy(record);
  try{
   const raw=JSON.stringify(record);
-  if(raw.length<650000)localStorage.setItem(cloudBaseKey,raw);
-  else localStorage.removeItem(cloudBaseKey);
- }catch{try{localStorage.removeItem(cloudBaseKey)}catch{}}
+  if(raw.length<650000)bookStore.setItem(cloudBaseKey,raw);
+  else bookStore.removeItem(cloudBaseKey);
+ }catch{try{bookStore.removeItem(cloudBaseKey)}catch{}}
 }
 function lastCommon(){
  if(cloudBase?.rev===cloudSettings?.rev&&cloudBase)return cloudBase;
  try{
-  const saved=parseCopy(localStorage.getItem(cloudBaseKey));
+  const saved=parseCopy(bookStore.getItem(cloudBaseKey));
   if(saved.rev===cloudSettings.rev)return cloudBase=saved;
  }catch{}
  return null;
 }
 function intact(config){
  if(problem||config!==cloudSettings)return false;
- const current=JSON.parse(localStorage.getItem(cloudSettingsKey));
+ const current=JSON.parse(bookStore.getItem(cloudSettingsKey));
  if(current?.code!==config?.code||current?.rev!==config?.rev||current?.etag!==config?.etag||
-    (JSON.parse(localStorage.getItem(KEY))?.rev??null)!==base){
+    (JSON.parse(bookStore.getItem(KEY))?.rev??null)!==base){
   throw Error('Hay cambios en otra pestaña. Vuelve a abrir Margen para continuar.');
  }
  return true;
 }
 function paintCloud(){
  const status=$('cloudStatus'),badge=$('cloudBadge'),foot=$('savedLocal');
+ if($('guestSaved'))$('guestSaved').textContent=cloudStatus;
+ if($('scheduleCloudText'))$('scheduleCloudText').textContent=cloudSettings?cloudStatus:'Conectar dispositivos';
  if(status){status.textContent=cloudStatus;status.dataset.state=cloudMode}
  if(badge){
   badge.title=cloudStatus;
@@ -1627,6 +1668,7 @@ function paintCloud(){
  if($('cloudNow'))$('cloudNow').disabled=cloudBusy||!!problem||cloudConflict;
 }
 function showStatus(message,mode='waiting'){
+ if(guestMode)message=message.replace('Guardado aquí · Pendiente de sincronizar','Cambios pendientes · Mantén esta pestaña abierta').replace('Tus cambios siguen en este dispositivo.','Mantén esta pestaña abierta.').replace('Cambios guardados aquí','Sesión temporal');
  cloudStatus=message;cloudMode=mode;paintCloud();
 }
 function setReady(){
@@ -1661,6 +1703,7 @@ function scheduleCloud(delay=650){
 }
 function afterSync(){
  cloudBusy=false;paintCloud();
+ if(typeof prepareInvite==='function'&&!guestMode)void prepareInvite();
  if(cloudPairing||cloudConflict||problem||!cloudSettings)return;
  if(cloudAgain){cloudAgain=false;scheduleCloud(250)}
 }
@@ -1686,11 +1729,11 @@ function verifiedConfig(code,record){
 // localStorage has no multi-key transaction. If storing the new credentials
 // fails, put the original notebook back before reporting the error.
 function installNotebook(next,config){
- const previous=localStorage.getItem(KEY);
+ const previous=bookStore.getItem(KEY);
  const raw=JSON.stringify(next);
- localStorage.setItem(KEY,raw);
+ bookStore.setItem(KEY,raw);
  try{rememberCloud(config)}catch(err){
-  if(previous===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previous);
+  if(previous===null)bookStore.removeItem(KEY);else bookStore.setItem(KEY,previous);
   throw err;
  }
  db=next;base=db.rev;
@@ -1759,7 +1802,7 @@ async function writeRemote(config,identity){
 // A changed IV identifies a new encrypted payload. Fetch only this small
 // value on the periodic foreground check, never the entire notebook in a loop.
 async function uploadCloud(probe=false){
- if(!cloudSettings||problem||cloudConflict||cloudPairing)return;
+ if(!cloudSettings||problem||cloudConflict||cloudPairing||(guestMode&&(!guestActive||Date.now()-guestLastUsed>=guestLife)))return;
  if(cloudBusy){if(!probe)cloudAgain=true;return}
  clearTimeout(cloudTimer);cloudAgain=false;
  const config=cloudSettings;
@@ -1787,7 +1830,7 @@ async function uploadCloud(probe=false){
 }
 function initCloud(){
  try{
-  cloudSettings=JSON.parse(localStorage.getItem(cloudSettingsKey));
+  cloudSettings=JSON.parse(bookStore.getItem(cloudSettingsKey));
   if(cloudSettings&&!/^MG1-[A-Za-z0-9_-]{43}$/.test(cloudSettings.code))cloudSettings=null;
  }catch{cloudSettings=null}
  if(cloudSettings){
@@ -1802,7 +1845,7 @@ function initCloud(){
  }
  initCloudUI();
  function wake(){
-  if(!cloudSettings||document.hidden||cloudBusy||cloudPairing)return;
+  if(!cloudSettings||document.hidden||cloudBusy||cloudPairing||(guestMode&&(!guestActive||Date.now()-guestLastUsed>=guestLife)))return;
   if(Date.now()-cloudLastCheck>1500||cloudSettings.rev!==db.rev||cloudDeferred)scheduleCloud(25);
  }
  function flush(){
@@ -1815,11 +1858,11 @@ function initCloud(){
  window.addEventListener('offline',()=>{if(cloudSettings&&!cloudConflict)showStatus('Sin conexión · Cambios guardados aquí','error')});
  window.addEventListener('focus',wake);
  window.addEventListener('pageshow',wake);
- window.addEventListener('pagehide',flush);
+ if(!guestMode)window.addEventListener('pagehide',flush);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else wake()});
  document.addEventListener('focusout',()=>{if(cloudDeferred)setTimeout(resumeEdits,60)});
- $('dialog')?.addEventListener('close',()=>{cloudPairing=false;resumeEdits();if(cloudSettings&&!cloudBusy&&(db.rev!==cloudSettings.rev||cloudFailures))scheduleCloud()});
- window.addEventListener('storage',onSyncStorage);
+ $('dialog')?.addEventListener('close',()=>{if($('dialog')?.open)return;cloudPairing=false;resumeEdits();if(cloudSettings&&!cloudBusy&&(db.rev!==cloudSettings.rev||cloudFailures))scheduleCloud()});
+ if(!guestMode)window.addEventListener('storage',onSyncStorage);
  setInterval(()=>{
   if(cloudSettings&&!document.hidden&&!cloudBusy&&!cloudPairing&&!problem&&!cloudConflict&&!cloudFailures&&Date.now()-cloudLastCheck>6500)uploadCloud(true);
  },9000);
@@ -1828,8 +1871,8 @@ function initCloud(){
 function onSyncStorage(event){
  if(problem||![KEY,cloudSettingsKey,null].includes(event.key))return;
  try{
-  const actual=JSON.parse(localStorage.getItem(cloudSettingsKey));
-  const freshDB=parseCopy(localStorage.getItem(KEY));
+  const actual=JSON.parse(bookStore.getItem(cloudSettingsKey));
+  const freshDB=parseCopy(bookStore.getItem(KEY));
   if(freshDB.rev===base&&actual?.code===cloudSettings?.code&&actual?.rev===cloudSettings?.rev&&actual?.etag===cloudSettings?.etag)return;
   if(freshDB.rev!==base&&!safeToRefresh())throw Error('edited');
   if(actual&&!/^MG1-[A-Za-z0-9_-]{43}$/.test(actual.code))throw Error('key');
@@ -1846,44 +1889,39 @@ function onSyncStorage(event){
  }
 }
 function cloudBox(){
+ if(guestMode)return guestCloudBox();
  cloudPairing=false;
  const linked=!!cloudSettings;
  const hasBackup=!!previousNotebook();
- openBox('Copia en la nube',linked?`
-  <section class="syncState">
-   <strong id="cloudLabel">Mi cuaderno</strong>
-   <span role="status" id="cloudStatus"></span>
-  </section>
-  <div class="stack">
-   ${btn('cloudRead','Revisar versiones','Files','primary','id="reviewChanges" hidden')}
-   ${btn('cloudRetry','Sincronizar ahora','RefreshCw','secondary','id="cloudNow"')}
-  </div>
-  <section class="syncGroup">
-   <h3>Usar el mismo cuaderno</h3>
-   <p class="small">Copia la clave en el PC y pégala en el iPhone una sola vez. Después, los cambios se sincronizan automáticamente al abrir Margen y mientras lo usas.</p>
+ openBox('Mi cuaderno',`
+  ${linked?`<section class="syncState"><strong id="cloudLabel">Mi cuaderno</strong>
+    <span role="status" id="cloudStatus"></span></section>
    <div class="stack">
-    ${btn('cloudCopy','Copiar mi clave','Copy','secondary')}
-    <p id="syncCopied" class="small" role="status" hidden></p>
-    ${btn('cloudOpen','Vincular con el PC','Cloud','primary')}
-   </div>
-  </section>
-  <div class="syncLinks">
-   ${btn('cloudKey','Ver mi clave','Eye','link')}
-   ${hasBackup?btn('cloudPrevious','Cuaderno anterior','Archive','link'):''}
-  </div>`:`
-  <p>¿Ya usas Margen en otro dispositivo? Vincúlalo con la misma clave para compartir tareas, trabajos, horario y notas.</p>
-  ${btn('cloudOpen','Vincular con el PC','Cloud','primary')}
+    ${btn('cloudRead','Revisar versiones','Files','primary','id="reviewChanges" hidden')}
+    ${btn('cloudRetry','Sincronizar ahora','RefreshCw','secondary','id="cloudNow"')}
+   </div>`:'<p>En tu computador personal, elige Conectar iPhone. Se usará este cuaderno para el horario, las tareas, los trabajos y las notas.</p>'}
   <section class="syncGroup">
-   <h3>Si este es tu primer dispositivo</h3>
-   <p class="small">Crea una única clave aquí. Guárdala en privado y úsala también en tu otro dispositivo.</p>
-   ${btn('cloudNew','Activar copia automática','Plus','secondary')}
-  </section>${hasBackup?btn('cloudPrevious','Cuaderno anterior','Archive','link'):''}`);
+   <h3>Mis dispositivos</h3>
+   <p class="small">Conecta el celular una vez desde tu PC personal. Después, abre Margen en el mismo navegador de cada equipo y se actualizará solo.</p>
+   ${btn('connectPhone','Conectar iPhone','QrCode','primary')}
+  </section>
+  <section class="syncGroup">
+   <h3>En la universidad</h3>
+   <p class="small">Abre una ventana privada en el computador prestado. Autoriza el acceso con tu iPhone y cierra la sesión cuando termines.</p>
+   ${btn('guestStart','PC prestado','Monitor','secondary')}
+  </section>
+  <details class="accessRecovery"><summary>Recuperación y copias anteriores</summary>
+   <div class="stack">
+    ${linked?btn('cloudKey','Guardar acceso de emergencia','Download','link'):''}
+    ${btn('cloudOpen','Recuperar con una clave anterior','FileText','link')}
+    ${hasBackup?btn('cloudPrevious','Cuaderno anterior','Archive','link'):''}
+   </div></details>`);
  paintCloud();
  if(linked&&!cloudBusy&&!cloudConflict&&!problem&&Date.now()-cloudLastCheck>2500)scheduleCloud(0);
 }
 function previousNotebook(){
  try{
-  const obj=JSON.parse(localStorage.getItem(cloudPreviousKey));
+  const obj=JSON.parse(bookStore.getItem(cloudPreviousKey));
   if(obj?.book&&obj.book.format==='margen-1')return obj;
  }catch{}
  return null;
@@ -1898,7 +1936,7 @@ function olderBox(){
  <p class="small">La copia se conserva aquí hasta la próxima vinculación o recuperación. Descárgala para guardarla por separado.</p>`);
 }
 function keyDownload(code){
- download(new Blob(['Margen · Clave privada\n\n'+code+'\n\nEn el otro dispositivo abre Margen, Copias, Copia en la nube y Vincular con el PC. Usa la misma clave. Guárdala en privado.'],{type:'text/plain;charset=utf-8'}),'Clave-de-Margen.txt');
+ download(new Blob(['Margen · Clave privada\n\n'+code+'\n\nEn Margen, abre la nube y elige Recuperación y copias anteriores. Usa esta clave solo si pierdes el acceso. Guárdala en privado.'],{type:'text/plain;charset=utf-8'}),'Clave-de-Margen.txt');
 }
 function keyDisplay(code){
  actions.keepKey=()=>keyDownload(code);
@@ -1919,7 +1957,7 @@ async function copyCloudKey(code){
   await navigator.clipboard.writeText(code);
   if(linkedCode!==cloudSettings?.code||modal!==$('modal'))return;
   const hint=$('copyHint')||$('syncCopied');
-  if(hint){hint.hidden=false;hint.textContent='Clave copiada. Pégala en tu otro dispositivo.'}
+  if(hint){hint.hidden=false;hint.textContent='Clave copiada. Guárdala en un lugar privado.'}
   else notice('Clave copiada');
  }catch{
   if(modal!==$('modal')||linkedCode!==cloudSettings?.code)return;
@@ -1929,27 +1967,11 @@ async function copyCloudKey(code){
   $('copyHint').textContent='Selecciona Copiar en el menú del dispositivo o descarga el archivo de la clave.';
  }
 }
-function newCloud(){
- if(cloudSettings)return cloudBox();
- if(!globalThis.crypto?.subtle)return notice('Abre Margen por HTTPS en tu navegador para usar la nube.');
- if(problem)return notice('Descarga primero una copia local del cuaderno.');
- const code='MG1-'+encodeBytes(crypto.getRandomValues(new Uint8Array(32)));
- openBox('Guarda tu clave',`<p>Úsala en todos tus dispositivos. Con una clave distinta se abre otro cuaderno.</p>${keyDisplay(code)}
- <label class="auto"><input required type="checkbox"> Ya guardé mi clave en un lugar privado.</label>`,'Activar copia',()=>{
-  try{
-   if(problem||cloudSettings||!intact(null))throw Error('El cuaderno cambió. Vuelve a abrir Margen.');
-   rememberCloud({code,etag:'null_etag',rev:'',saved:''});
-   cloudBase=null;cloudMissing=false;cloudConflict=false;cloudLabel='';cloudFailures=0;
-   showStatus('Preparando la primera copia…','busy');
-   cloudBox();paintTools();scheduleCloud(0);
-  }catch(e){issue(e.message)}
- });
-}
 function cloudOpen(){
  if(problem)return issue('Guarda una copia en este dispositivo y vuelve a abrir Margen antes de vincular.');
  cloudPairing=true;cloudSerial++;clearTimeout(cloudTimer);
- openBox('Vincular con el PC',`<p>En el PC, abre <b>Copias → Copia en la nube</b>. Cuando diga <b>Sincronizado</b>, toca <b>Copiar mi clave</b>.</p>
- ${area('Clave del PC','code','',3,'MG1-…','id="linkCode" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required')}
+ openBox('Recuperar acceso',`<p>Usa una clave que ya guardaste o su archivo de texto. Revisa el contenido antes de unirlo a este cuaderno.</p>
+ ${area('Clave anterior','code','',3,'MG1-…','id="linkCode" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required')}
  <input id="keyFile" type="file" accept=".txt,text/plain" hidden>
  ${btn('chooseKey','Abrir archivo de clave','FileText','secondary')}
  <p class="small" id="pairInfo" role="status">Podrás revisar ambos cuadernos antes de unirlos. Tu clave solo se usa en este dispositivo.</p>`,'Buscar cuaderno',values=>recoverCloud(values.code,true));
@@ -1982,8 +2004,8 @@ function bookLine(title,book){
  const examples=[book.tasks[0]?.title,projects[0]?.title,book.courses[0]?.name].filter(Boolean).slice(0,2).map(name=>name.length>48?name.slice(0,48)+'…':name);
  return `<div><strong>${E(title)}</strong><p>${bookSummary(book)}</p>${examples.length?'<p class="small">'+E(examples.join(' · '))+'</p>':''}</div>`;
 }
-async function recoverCloud(input,pair=false){
- const code=extractKey(input);
+async function recoverCloud(input,pair=false,invite=null){
+ const code=guestMode&&input==='temporary'?'temporary':extractKey(input);
  if(!code)return issue('Pega la clave completa que empieza por MG1- o abre el archivo de clave del PC.');
  if(problem)return issue('Conserva una copia local antes de volver a abrir Margen.');
  if(cloudBusy){
@@ -1993,7 +2015,7 @@ async function recoverCloud(input,pair=false){
    function resume(){
     if(serial!==cloudSerial||!$('dialog')?.open)return resolve();
     if(cloudBusy){setTimeout(resume,180);return}
-    resolve(recoverCloud(code,pair));
+    resolve(recoverCloud(code,pair,invite));
    }
    setTimeout(resume,180);
   });
@@ -2018,13 +2040,20 @@ async function recoverCloud(input,pair=false){
   if(db.rev!==original||!intact(origin))throw Error('El cuaderno cambió. Vuelve a consultar la copia.');
   const incoming=record.book;
   const joined=joinNotebooks(incoming,db);
-  function apply(next){
+  async function apply(next){
    if(problem||db.rev!==original||cloudBusy||serial!==cloudSerial)return issue('El cuaderno cambió. Revisa de nuevo las copias.');
    try{
     if(!intact(origin))throw Error('La vinculación cambió. Revisa tu clave de nuevo.');
+    if(invite){
+     const current=$('modal'),submit=current.querySelector('[type=submit]');
+     if(submit.disabled)return;
+     submit.disabled=true;submit.textContent='Conectando…';
+     try{await redeemInvite(invite)}catch(error){submit.disabled=false;submit.textContent='Unir y continuar';throw error}
+     if(current!==$('modal')||!$('dialog')?.open||!intact(origin)||serial!==cloudSerial||db.rev!==original)return;
+    }
     const previous={day:day(),code:origin?.code||'',book:db};
     // Never replace the active notebook without a durable, recoverable snapshot.
-    localStorage.setItem(cloudPreviousKey,JSON.stringify(previous));
+    bookStore.setItem(cloudPreviousKey,JSON.stringify(previous));
     installNotebook(cloneCopy(next),verifiedConfig(code,record));
     cloudSerial++;cloudConflict=false;cloudMissing=false;cloudPairing=false;cloudAgain=false;cloudDeferred=false;cloudFailures=0;
     cloudLabel=identity.label;cloudLastCheck=0;
@@ -2038,14 +2067,14 @@ async function recoverCloud(input,pair=false){
   actions.joinCopies=()=>apply(joined);
   const changes=!sameNotebook(joined,incoming);
   const warning=previousNotebook()?'El respaldo anterior se renovará.':'';
-  const text=linking?'Se usará la clave del PC en ambos dispositivos. Si hay dos versiones de un trabajo, se conservarán las dos.':'Puedes combinar los datos o recuperar la versión de la nube. Si combinas, revisa los elementos duplicados.';
+  const text=invite?'Confirma solo si escaneaste el QR de tu PC personal. Ambos dispositivos podrán ver y editar el cuaderno completo.':linking?'Ambos dispositivos usarán un solo cuaderno. Si hay dos versiones de un trabajo, se conservarán las dos.':'Puedes combinar los datos o recuperar la versión de la nube. Si combinas, revisa los elementos duplicados.';
   openBox(linking?'Vincular los cuadernos':'Revisar versiones',`
    <p>${text}</p>
    <div class="bookCompare">${bookLine(linking?'PC · '+identity.label:'En la nube',incoming)}${bookLine('Este dispositivo',db)}
    ${changes?bookLine('Al unirlos',joined):''}</div>
-   <p class="small">Guardaremos el cuaderno y la clave de este dispositivo en «Cuaderno anterior». ${warning}</p>
+   <p class="small">${guestMode?'Los cambios locales solo se conservan durante esta sesión.':('Guardaremos una copia de este dispositivo en «Cuaderno anterior». '+warning)}</p>
    ${!linking&&changes?btn('joinCopies','Combinar las dos versiones','Files','secondary'):''}`,
-   linking?'Unir y vincular':'Usar la versión de la nube',()=>apply(linking?joined:incoming));
+   invite?'Unir y continuar':linking?'Unir y vincular':'Usar la versión de la nube',()=>apply(linking?joined:incoming));
  }catch(e){
   if($('dialog')?.open&&modal===$('modal')&&serial===cloudSerial){
    if($('pairInfo'))$('pairInfo').textContent='Comprueba la conexión y la clave del PC.';
@@ -2055,13 +2084,15 @@ async function recoverCloud(input,pair=false){
  }finally{afterSync()}
 }
 function initCloudUI(){
+ if(typeof connectPhone==='function')Object.assign(actions,{connectPhone,guestStart});
  Object.assign(actions,{
-  cloud:cloudBox, cloudNew:newCloud, cloudOpen,cloudPrevious:olderBox,
+  cloud:cloudBox, cloudOpen,cloudPrevious:olderBox,
   cloudRetry:()=>{if(cloudConflict)return cloudBox();if(!cloudBusy)uploadCloud()},
   cloudCopy:()=>copyCloudKey(cloudSettings.code),
   cloudKey:()=>showKey(cloudSettings.code),
   cloudRead:()=>recoverCloud(cloudSettings.code)
  });
+ if(guestMode)for(const name of ['cloudOpen','cloudPrevious','cloudCopy','cloudKey','connectPhone','guestStart'])delete actions[name];
 }
 function suggestedStep(title, smaller=false) {
  const text=canon(title);
@@ -2384,6 +2415,10 @@ function schedulePage(){
      ${btn('addClass','Añadir clase','Plus','primary')}
     </div>
    </div>
+   <div class="scheduleCloudRow">
+    ${btn('cloud','<span id="scheduleCloudText">'+E(cloudSettings?cloudStatus:'Conectar dispositivos')+'</span>','Cloud','link')}
+    ${guestMode?'':btn('guestStart','PC prestado','Monitor','link')}
+   </div>
    <p class="classHint">Toca una clase para editar el salón, el bloque o el docente.${incomplete?' Los nombres con puntos suspensivos están por confirmar.':''}</p>
    ${week?weekSchedule():dayChooser()}
  </section>`;
@@ -2465,6 +2500,1938 @@ function initSchedule(){
    });
   }
  });
+}
+/* QRCode for JavaScript from qrcode-terminal, bundled for offline use.
+Copyright (c) 2009 Kazuhiko Arase
+Licensed under the MIT license.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions.
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+*/
+const OfflineQR=(()=>{
+const factory=Object.create(null),modules=Object.create(null);
+factory['./QR8bitByte']=function(module,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+factory['./QRBitBuffer']=function(module,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+factory['./QRErrorCorrectLevel']=function(module,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+factory['./QRMaskPattern']=function(module,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+factory['./QRMath']=function(module,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+factory['./QRMode']=function(module,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+factory['./QRPolynomial']=function(module,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+factory['./QRRSBlock']=function(module,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+factory['./QRUtil']=function(module,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+factory['./index']=function(module,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function load(name){if(!modules[name]){const m=modules[name]={exports:{}};factory[name](m,load)}return modules[name].exports}
+return load('./index');})();
+// A one-time device link is independent of the notebook key. Only the random
+// ticket goes in the fragment, and it never becomes part of the server URL.
+const invitationTime=5*60*1000;
+let activeInvite=null,waitingForPC=null,pairOpening=false;
+function webAddress(){
+ if(typeof location==='undefined')return '';
+ if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname))return '';
+ return location.origin+location.pathname;
+}
+function inviteUrl(token){
+ const address=webAddress();
+ if(!address)throw Error('Abre Margen desde tu enlace de GitHub Pages para conectar el iPhone.');
+ return address+'?margen=6#unir='+token;
+}
+function readInviteHash(){
+ if(typeof location==='undefined'||!location.hash.startsWith('#unir='))return null;
+ const token=location.hash.slice(6);
+ try{history.replaceState(null,'',location.pathname+(location.search==='?margen=6'?'':location.search))}catch{}
+ return token;
+}
+async function inviteIdentity(token){
+ if(!/^[\w-]{43}$/.test(token))throw Error('El enlace está incompleto. Escanea el QR de nuevo.');
+ const identity=await cloudIdentity('MG1-'+token);
+ // Reserved, separate namespace. This function never returns a notebook URL.
+ return {key:identity.key,url:identity.url.replace('/margen/v1/','/margen/v1/enlace-')};
+}
+async function createInvite(code){
+ const token=encodeBytes(crypto.getRandomValues(new Uint8Array(32)));
+ const link=inviteUrl(token),identity=await inviteIdentity(token);
+ const expires=Date.now()+invitationTime;
+ const payload=await encryptedCopy(identity.key,JSON.stringify({kind:'margen-pair-1',code,expires}));
+ const result=await cloudRequest(identity.url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag','X-Firebase-ETag':'true'},body:JSON.stringify(payload)});
+ let tag=result.etag;
+ if(!tag){
+  const check=await cloudRequest(identity.url,{headers:{'X-Firebase-ETag':'true'}});
+  if(payload.data!==check.data?.data||!check.etag)throw Error('No pude confirmar el enlace de conexión. Intenta otra vez.');
+  tag=check.etag;
+ }
+ return {link,expires,url:identity.url,tag};
+}
+async function readInvite(token){
+ const identity=await inviteIdentity(token);
+ const {data,etag}=await cloudRequest(identity.url,{headers:{'X-Firebase-ETag':'true'}});
+ const bad='Este QR ya se usó o venció. Abre «Conectar iPhone» en el PC para mostrar uno nuevo.';
+ if(!data||data.v!==1||!etag||typeof data.data!=='string'||data.data.length>1500)throw Error(bad);
+ let record;
+ try{
+  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBytes(data.iv)},identity.key,decodeBytes(data.data));
+  record=JSON.parse(new TextDecoder().decode(bytes));
+ }catch{throw Error(bad)}
+ if(record?.kind!=='margen-pair-1'||!Number.isSafeInteger(record.expires)||record.expires<=Date.now()||
+     record.expires>Date.now()+invitationTime+90000||!/^MG1-[\w-]{43}$/.test(record.code))throw Error(bad);
+ return {code:record.code,expires:record.expires,url:identity.url,tag:etag};
+}
+async function redeemInvite(t,discard=false){
+ if(!t.url.startsWith(cloudOrigin+'/margen/v1/enlace-')||!t.tag)throw Error('El enlace no es válido.');
+ if(!discard&&t.expires<=Date.now())throw Error('El QR venció. Genera uno nuevo en el PC.');
+ try{
+  const outcome=await cloudRequest(t.url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':t.tag},body:'null',keepalive:true});
+  if(outcome.data!==null)throw Error('No se pudo confirmar el vínculo entre los dispositivos.');
+ }catch(e){
+  if(e.message==='conflict')throw Error('Este enlace ya se usó. Genera otro QR en el PC.');
+  throw e;
+ }
+}
+function drawInvite(link){
+ const qr=new OfflineQR(0,0);
+ qr.addData(link);qr.make();
+ const count=qr.getModuleCount(),cell=9,canvas=document.createElement('canvas');
+ canvas.width=canvas.height=(count+8)*cell;canvas.id='inviteCode';
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label','QR privado de un solo uso para conectar el iPhone');
+ const pen=canvas.getContext('2d');
+ pen.fillStyle='white';pen.fillRect(0,0,canvas.width,canvas.height);
+ pen.fillStyle='#111';
+ for(let r=0;r<count;r++)for(let c=0;c<count;c++)if(qr.isDark(r,c))pen.fillRect((c+4)*cell,(r+4)*cell,cell,cell);
+ return canvas;
+}
+function finishInvite(ticket){
+ if(activeInvite!==ticket)return;
+ clearInterval(ticket.watch);clearTimeout(ticket.timer);activeInvite=null;
+}
+async function forgetInvite(ticket){
+ finishInvite(ticket);
+ try{await redeemInvite(ticket,true)}catch{}
+}
+function showQR(ticket){
+ const expires=new Date(ticket.expires).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
+ openBox('Conectar iPhone',`<p>Escanea el QR con la cámara del iPhone. Abre el enlace en Safari y confirma que es tu PC.</p>
+  <div id="qrSpot"></div>
+  <p id="pairMessage" class="small" role="status">Acceso privado de un solo uso hasta las ${E(expires)}. Quien lo use podrá editar tu cuaderno.</p>
+  <div class="stack" id="invActions">
+   ${btn('inviteCopy','Copiar enlace temporal','Copy','secondary')}
+   ${btn('inviteCancel','Cancelar enlace','','link')}
+  </div><p class="small" id="cloudStatus" role="status"></p>`);
+ try{$('qrSpot').append(drawInvite(ticket.link))}
+ catch{$('qrSpot').textContent='Usa el enlace temporal en tu iPhone.'}
+ paintCloud();
+ actions.inviteCopy=async()=>{
+  if(activeInvite!==ticket)return;
+  try{
+   await navigator.clipboard.writeText(ticket.link);
+   if($('pairMessage'))$('pairMessage').textContent='Enlace copiado. Ábrelo en tu iPhone antes de que venza. Mantenlo privado.';
+  }catch{
+   if(!$('pairMessage'))return;
+   const input=document.createElement('textarea');
+   input.readOnly=true;input.rows=3;input.value=ticket.link;input.setAttribute('aria-label','Enlace temporal privado');
+   $('pairMessage').replaceChildren(input);input.focus();input.select();
+  }
+ };
+ actions.inviteCancel=async()=>{
+  if(activeInvite!==ticket)return;
+  try{await redeemInvite(ticket,true);finishInvite(ticket);if($('qrSpot'))cloudBox()}
+  catch(e){if($('qrSpot'))issue(e.message)}
+ };
+}
+function observeInvite(ticket){
+ activeInvite=ticket;
+ const end=(done)=>{
+  if(activeInvite!==ticket)return;
+  finishInvite(ticket);
+  if($('qrSpot')){
+   if(done){
+    openBox('QR utilizado',`<p>El iPhone ya recibió el acceso. Comprueba que ambos muestren el mismo identificador de cuaderno.</p>
+    <section class="syncState"><strong id="cloudLabel"></strong><span id="cloudStatus" role="status"></span></section>${btn('close','Listo','Check','primary')}`);
+    paintCloud();
+   }else{
+    openBox('El QR venció',`<p>El cuaderno sigue guardado. Puedes generar otro acceso de un solo uso.</p>${btn('connectPhone','Mostrar otro QR','RefreshCw','primary')}`);
+   }
+  }
+  if(done)scheduleCloud(350);
+ };
+ ticket.timer=setTimeout(()=>{end(false);forgetInvite(ticket)},Math.max(0,ticket.expires-Date.now()));
+ ticket.watch=setInterval(async()=>{
+  if(ticket.checking||document.hidden||activeInvite!==ticket)return;
+  if(Date.now()>=ticket.expires){end(false);forgetInvite(ticket);return}
+  ticket.checking=true;
+  try{
+   const current=await cloudRequest(ticket.url.replace(/\.json$/,'/iv.json'));
+   if(current.data===null)end(true);
+  }catch{}finally{ticket.checking=false}
+ },3400);
+}
+function startFirstPC(){
+ if(cloudSettings)return;
+ if(!globalThis.crypto?.subtle)throw Error('Usa el enlace HTTPS de GitHub Pages para conectar tu cuaderno.');
+ if(!intact(null))throw Error('Vuelve a abrir Margen en la pestaña donde lo usas.');
+ const code='MG1-'+encodeBytes(crypto.getRandomValues(new Uint8Array(32)));
+ rememberCloud({code,etag:'null_etag',rev:'',saved:''});
+ cloudBase=null;cloudMissing=false;cloudConflict=false;cloudLabel='';cloudFailures=0;
+ showStatus('Guardando tu cuaderno…','busy');paintTools();
+}
+function connectPhone(){
+ if(problem||cloudConflict)return cloudBox();
+ if(!webAddress()){
+  openBox('Conectar iPhone','<p>Abre Margen desde tu página de GitHub en el PC y vuelve a pulsar «Conectar iPhone». El QR necesita esa dirección para abrir el mismo sitio en Safari.</p>','Entendido',closeBox);return
+ }
+ if(activeInvite&&activeInvite.expires>Date.now()&&activeInvite.owner===cloudSettings?.code){showQR(activeInvite);return}
+ if(activeInvite)forgetInvite(activeInvite);
+ try{startFirstPC()}catch(e){openBox('No se pudo conectar','<p>'+E(e.message)+'</p>','Volver',cloudBox);return}
+ cloudPairing=false;
+ openBox('Conectar iPhone',`<p>Estoy comprobando la copia del PC para preparar tu QR.</p>
+ <p id="cloudStatus" role="status"></p><div id="makeInvite"></div>
+ ${btn('cloudRetry','Reintentar','RefreshCw','secondary','id="cloudNow"')}`);
+ waitingForPC=$('makeInvite');paintCloud();
+ if(!cloudBusy)scheduleCloud(0);
+}
+async function prepareInvite(){
+ const target=waitingForPC;
+ if(!target||target!==$('makeInvite')||!$('dialog')?.open||!cloudSettings||cloudBusy||cloudPairing||pairOpening)return;
+ if(cloudConflict||problem){waitingForPC=null;cloudBox();return}
+ if(cloudMode!=='ok'||cloudSettings.rev!==db.rev)return;
+ const code=cloudSettings.code;
+ pairOpening=true;waitingForPC=null;target.textContent='Preparando el QR…';
+ try{
+  const ticket=await createInvite(code);
+  if(target!==$('makeInvite')||!$('dialog')?.open||cloudSettings?.code!==code){forgetInvite(ticket);return}
+  ticket.owner=code;observeInvite(ticket);showQR(ticket);
+ }catch(e){
+  if(target===$('makeInvite')&&$('dialog')?.open){
+   waitingForPC=target;target.textContent='';issue(e.message==='conflict'?'No se pudo generar el QR. Inténtalo de nuevo.':e.message);
+  }
+ }finally{pairOpening=false;if(waitingForPC&&target!==waitingForPC)prepareInvite()}
+}
+async function enterInvite(token){
+ if(token===null)return;
+ if(problem){openBox('Tu copia local necesita atención','<p>'+E(problem)+'</p>','Volver',closeBox);return}
+ clearTimeout(cloudTimer);cloudPairing=true;
+ const serial=++cloudSerial;
+ openBox('Conectar con mi PC','<p id="pairInfo" role="status">Comprobando el acceso de tu PC…</p>');
+ const modal=$('modal');
+ try{
+  const invite=await readInvite(token);
+  if(serial!==cloudSerial||!$('dialog')?.open||modal!==$('modal'))return;
+  if(cloudSettings?.code===invite.code){
+   await redeemInvite(invite);
+   if(modal!==$('modal')||!$('dialog')?.open)return;
+   cloudPairing=false;closeBox();notice('Ya usas este cuaderno en ambos dispositivos.');scheduleCloud(0);return
+  }
+  await recoverCloud(invite.code,true,invite);
+ }catch(e){
+  if(modal===$('modal')&&$('dialog')?.open){
+   $('pairInfo').textContent='Tu cuaderno actual sigue intacto.';issue(e.message);
+  }
+ }
+}
+function handleAccessLink(){
+ if(typeof location==='undefined'||guestMode)return;
+ if(location.hash.startsWith('#autorizar=')){
+  const spec=location.hash.slice('#autorizar='.length);
+  try{history.replaceState(null,'',location.pathname+(location.search==='?margen=6'?'':location.search))}catch{}
+  return promptGuestApproval(spec);
+ }
+ const ticket=readInviteHash();
+ if(ticket!==null)enterInvite(ticket);
+}
+function initDeviceLink(){
+ handleAccessLink();
+ window.addEventListener('hashchange',handleAccessLink);
+}
+// A borrowed PC requests a session using a fresh public key. Only the PC
+// holds its private key. The phone must approve the matching on-screen code.
+const guestLife=15*60*1000, guestWindow=3*60*1000;
+const curve={name:'ECDH',namedCurve:'P-256'};
+let guestCredential=null,guestChallenge=null,guestActive=false,guestClosed=false,guestSigningOut=false,guestLastUsed=0;
+function guestStart(){
+ if(!webAddress())return openBox('PC prestado','<p>Abre tu página de GitHub Pages desde una ventana privada del PC de la U.</p>','Listo',closeBox);
+ if(cloudSettings&&db.rev!==cloudSettings.rev)return ($('dialog').open?issue:notice)('Espera a que se sincronicen los cambios antes de cambiar de modo.');
+ location.assign(webAddress()+'?prestado=1');
+}
+function guestAuthLink(request){
+ return webAddress()+'?margen=6#autorizar='+request.pub+'.'+request.expiry;
+}
+async function guestPublicInfo(pub,expiry){
+ if(!/^[\w-]{87}$/.test(pub)||!Number.isSafeInteger(expiry)||expiry<=Date.now()||expiry>Date.now()+guestWindow+90000)throw Error('Este QR ya venció. Muestra otro en el PC.');
+ const challenge=pub+'.'+expiry;
+ const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('Margen/sesion/1/'+challenge)));
+ const word=String(new DataView(hash.buffer).getUint32(0,false)%1000000).padStart(6,'0');
+ return {pub,expiry,id:encodeBytes(hash),label:word.slice(0,3)+' '+word.slice(3),url:cloudOrigin+'/margen/v1/prestado-'+encodeBytes(hash)+'.json'};
+}
+async function challengeForGuest(){
+ const pair=await crypto.subtle.generateKey(curve,false,['deriveKey']);
+ const pub=encodeBytes(new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey)));
+ const info=await guestPublicInfo(pub,Date.now()+guestWindow);
+ return {...info,secret:pair.privateKey};
+}
+async function handshakeKey(secret,peer,usage){
+ const target=await crypto.subtle.importKey('raw',decodeBytes(peer),curve,false,[]);
+ return crypto.subtle.deriveKey({name:'ECDH',public:target},secret,{name:'AES-GCM',length:256},false,[usage]);
+}
+function handshakeParams(request,address,iv){
+ return {name:'AES-GCM',iv,additionalData:new TextEncoder().encode('Margen/PC/1/'+request.id+'/'+address)};
+}
+async function authorizeGuest(request,code){
+ if(!code||guestMode||request.expiry<=Date.now())throw Error('El QR venció o falta conectar el iPhone.');
+ const owner=await cloudIdentity(code);
+ const address=owner.url.slice(owner.url.lastIndexOf('/')+1,-5);
+ const pair=await crypto.subtle.generateKey(curve,false,['deriveKey']);
+ const pub=encodeBytes(new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey)));
+ const wrapping=await handshakeKey(pair.privateKey,request.pub,'encrypt');
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const wrapped=await crypto.subtle.encrypt(handshakeParams(request,address,iv),wrapping,decodeBytes(code.slice(4)));
+ const payload={v:1,pub,iv:encodeBytes(iv),address,data:encodeBytes(new Uint8Array(wrapped))};
+ if(request.expiry<=Date.now()||code!==cloudSettings?.code)throw Error('El cuaderno cambió o el QR venció. Vuelve a escanear.');
+ const result=await cloudRequest(request.url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag','X-Firebase-ETag':'true'},body:JSON.stringify(payload)});
+ if(result.etag)setTimeout(()=>clearGuestMessage(request,result.etag).catch(()=>{}),Math.max(0,request.expiry-Date.now()));
+}
+async function clearGuestMessage(request,etag){
+ if(!etag||!request.url.startsWith(cloudOrigin+'/margen/v1/prestado-'))throw Error('Respuesta inválida.');
+ await cloudRequest(request.url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':etag},body:'null',keepalive:true});
+}
+async function receiveGuest(request){
+ if(request.expiry<=Date.now())throw Error('El QR venció.');
+ const reply=await cloudRequest(request.url,{headers:{'X-Firebase-ETag':'true'}});
+ const p=reply.data;
+ if(p===null)return null;
+ if(p?.v!==1||!/^[\w-]{87}$/.test(p.pub)||!/^[\w-]{43}$/.test(p.address)||!/^[\w-]{16}$/.test(p.iv)||!/^[\w-]{64}$/.test(p.data))throw Error('El acceso no es válido. Usa otro QR.');
+ const opening=await handshakeKey(request.secret,p.pub,'unwrapKey');
+ // The permanent recovery string is not exposed to the guest UI. The
+ // notebook key is unwrapped as a non-extractable in-memory CryptoKey.
+ const key=await crypto.subtle.unwrapKey('raw',decodeBytes(p.data),opening,handshakeParams(request,p.address,decodeBytes(p.iv)),{name:'AES-GCM',length:256},false,['decrypt','encrypt']);
+ if(request.expiry<=Date.now())throw Error('El QR venció.');
+ const identity={url:cloudOrigin+'/margen/v1/'+p.address+'.json',label:p.address.slice(0,8),key};
+ const remote=await readRemote(identity);
+ if(!remote)throw Error('No hay una copia sincronizada. Revisa tu iPhone.');
+ if(request.expiry<=Date.now())throw Error('El QR venció. Vuelve a intentarlo.');
+ await clearGuestMessage(request,reply.etag);
+ return {identity,remote};
+}
+async function promptGuestApproval(text){
+ if(guestMode)return;
+ const [pub,stamp,extra]=text.split('.');
+ let request;
+ try{
+  if(extra!==undefined)throw Error('El enlace no es válido.');
+  request=await guestPublicInfo(pub,Number(stamp));
+ }catch(e){openBox('Acceso vencido','<p>'+E(e.message)+'</p>','Cerrar',closeBox);return}
+ if(!cloudSettings||!cloudSettings.rev||problem){
+  openBox('Conecta primero el iPhone','<p>Abre Margen en el navegador del iPhone que ya usas con tu cuaderno. Si todavía no lo conectaste, escanea primero el QR de tu PC personal.</p>','Entendido',closeBox);return
+ }
+ const approved=cloudSettings.code;
+ openBox('¿Es tu PC prestado?',`<p>Comprueba que este número coincida con el de la pantalla que tienes delante.</p>
+ <strong class="deviceNumber">${request.label}</strong>
+ <p>El PC podrá ver y editar todo tu cuaderno. Autoriza solo si acabas de escanear el QR de ese equipo y confías en él.</p>
+ <p class="small">La sesión se cierra al salir, recargar la página o tras 15 minutos de inactividad.</p>`,'Autorizar PC',async()=>{
+  const modal=$('modal'),button=modal.querySelector('[type=submit]');
+  if(button.disabled)return;
+  button.disabled=true;button.textContent='Autorizando…';
+  try{
+   await authorizeGuest(request,approved);
+   if(modal!==$('modal')||!$('dialog').open)return;
+   openBox('Autorización enviada','<p>Comprueba que se abrió tu cuaderno en el PC. Cuando termines, pulsa «Cerrar sesión» en ese equipo.</p>','Listo',closeBox);
+  }catch(e){
+   if(modal!==$('modal')||!$('dialog').open)return;
+   button.disabled=false;button.textContent='Autorizar PC';
+   issue(e.message==='conflict'?'Ese QR ya se utilizó. Genera otro en el PC.':e.message);
+  }
+ });
+}
+function guestWelcome(message=''){
+ if(guestClosed)return;
+ const main=$('main');
+ main.innerHTML=`<section class="guestWelcome">
+  <div class="kicker">Margen · Acceso temporal</div>
+  <h1>PC prestado</h1>
+  <p>Escanea este QR con la cámara de tu iPhone. Comprueba el número y toca <b>Autorizar PC</b> en el celular.</p>
+  <div id="guestSpot"></div><strong class="deviceNumber" id="guestNumber"></strong>
+  <p role="status" id="guestMessage">${E(message||'Preparando el acceso…')}</p>
+  <p class="small">Usa una ventana privada. La sesión se cierra al recargar o tras 15 minutos de inactividad. Los archivos que descargues sí pueden quedar en este computador.</p>
+  <div class="row">${btn('guestRefresh','Generar otro QR','RefreshCw','secondary')}${btn('guestBack','Volver','','link')}</div>
+ </section>`;
+}
+async function beginGuest(){
+ if(guestClosed||guestActive)return;
+ const current={};guestChallenge=current;
+ $('app').classList.add('guestLocked');
+ guestWelcome();
+ try{
+  if(!globalThis.crypto?.subtle||!webAddress())throw Error('Abre Margen desde GitHub Pages con una conexión segura.');
+  const request=await challengeForGuest();
+  if(current!==guestChallenge||guestClosed)return;
+  $('guestSpot').append(drawInvite(guestAuthLink(request)));
+  $('guestNumber').textContent=request.label;
+  const note=$('guestMessage');note.textContent='Esperando a tu iPhone · QR válido por 3 minutos';
+  async function check(){
+   if(current!==guestChallenge||guestClosed)return;
+   if(Date.now()>=request.expiry){guestChallenge=null;guestWelcome('El QR venció. Genera otro para continuar.');return}
+   if(document.hidden){setTimeout(check,1600);return}
+   try{
+    const response=await receiveGuest(request);
+    if(current!==guestChallenge||guestClosed)return;
+    if(response){
+     guestChallenge=null;
+     const {remote,identity}=response;
+     guestCredential=identity;guestActive=true;guestLastUsed=Date.now();
+     installNotebook(cloneCopy(remote.book),verifiedConfig('temporary',remote));
+     cacheCommon(remote.book);cloudLabel=identity.label;
+     $('app').classList.remove('guestLocked');$('guestBanner').hidden=false;
+     setReady();go('home');notice('Sesión temporal iniciada');
+     return
+    }
+    note.textContent='Esperando a tu iPhone · QR válido por 3 minutos';
+   }catch(e){
+    if(current!==guestChallenge||guestClosed)return;
+    note.textContent=e.message==='conflict'?'El QR ya fue utilizado. Genera otro.':'No se pudo completar el acceso. Reintentando…';
+   }
+   setTimeout(check,2400);
+  }
+  setTimeout(check,1500);
+ }catch(e){if(current===guestChallenge&&!guestClosed)guestWelcome(e.message)}
+}
+function guestCloudBox(){
+ openBox('PC prestado',`<div class="syncState"><strong id="cloudLabel"></strong><span id="cloudStatus" role="status"></span></div>
+  <p>Tu sesión se cierra tras 15 minutos sin actividad. Espera a ver «Sincronizado» antes de salir.</p>
+  <div class="stack">${btn('cloudRead','Revisar versiones','Files','primary','id="reviewChanges" hidden')}
+  ${btn('cloudRetry','Sincronizar ahora','RefreshCw','secondary','id="cloudNow"')}
+  ${btn('leaveGuest','Cerrar sesión','LogOut','primary')}</div>`);
+ paintCloud();
+}
+function guestDirty(){return guestActive&&!!(problem||cloudConflict||!cloudSettings||db.rev!==cloudSettings.rev)}
+function disposeGuest(){
+ if(guestClosed||!guestMode)return;
+ guestClosed=true;guestActive=false;guestSigningOut=false;guestChallenge=null;guestCredential=null;
+ clearTimeout(cloudTimer);clearTimeout(toastId);
+ cloudSettings=null;cloudBase=null;cloudPairing=true;cloudSerial++;
+ cloudAgain=false;cloudDeferred=false;cloudConflict=false;
+ bookStore.clear();db=fresh();base=null;committed=null;resumeFocus=null;discarded=null;endRun();
+ actions={};$('dialog').close();$('dialog').replaceChildren();$('toast').hidden=true;$('toast').textContent='';
+ $('app').innerHTML='<main class="wrap guestWelcome"><h1>Sesión cerrada</h1><p>Ya puedes cerrar esta ventana.</p></main>';
+}
+function endGuest(){
+ disposeGuest();
+ location.replace(webAddress()+'?prestado=fin');
+}
+async function leaveGuest(){
+ if(!guestActive||guestClosed||guestSigningOut)return;
+ if(!guestDirty())return endGuest();
+ guestSigningOut=true;
+ openBox('Cerrando sesión','<p>Guardando los últimos cambios…</p><p id="cloudStatus"></p>');
+ const modal=$('modal');
+ const deadline=Date.now()+8000;
+ try{
+  if(!cloudBusy&&!cloudConflict&&!problem)void uploadCloud();
+  while(Date.now()<deadline&&guestDirty()&&!problem&&!cloudConflict&&modal===$('modal')&&$('dialog').open){
+   await new Promise(r=>setTimeout(r,120));
+   if(!cloudBusy&&cloudFailures)break;
+  }
+  if(guestClosed||!$('dialog').open||modal!==$('modal'))return;
+  if(!guestDirty())return endGuest();
+  openBox('Hay cambios pendientes','<p>Si sales ahora, se perderán los cambios que faltan por sincronizar. Puedes cancelar para volver a intentarlo.</p>','Salir sin guardar',endGuest);
+ }finally{guestSigningOut=false}
+}
+function initGuest(){
+ Object.assign(actions,{guestRefresh:beginGuest,guestBack:()=>location.replace(webAddress()),leaveGuest});
+ if(new URLSearchParams(location.search).get('prestado')==='fin'){
+  disposeGuest();return;
+ }
+ function checkIdle(){
+  if(guestActive&&Date.now()-guestLastUsed>=guestLife){endGuest();return false}
+  return guestActive;
+ }
+ function touch(){if(checkIdle())guestLastUsed=Date.now()}
+ for(const event of ['pointerdown','keydown','input','wheel','touchstart'])window.addEventListener(event,touch,{passive:true,capture:true});
+ setInterval(checkIdle,5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
+ window.addEventListener('pagehide',disposeGuest);
+ window.addEventListener('pageshow',e=>{if(e.persisted&&guestClosed)location.replace(webAddress()+'?prestado=fin')});
+ beginGuest();
 }
 launch();
 </script>
